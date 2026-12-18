@@ -13,29 +13,30 @@ Corre **gratis en la nube (GitHub Actions)**, así tu PC puede estar apagada.
 
 ## Checklist para conectarlo (vamos uno por uno)
 
-### Paso 1 — Instagram y Facebook listos
-- [ ] `@piscinaswilde` está en modo **Cuenta Profesional** (Empresa o Creador).
-- [ ] `@piscinaswilde` está vinculada a una **Página de Facebook** de Piscinas Wilde.
+### Paso 1 — Instagram y Facebook listos ✅
+- [x] `@piscinaswilde` está en modo **Cuenta Profesional** (Empresa / Business — categoría: *Servicio de piscinas y bañeras de hidromasaje*).
+- [x] `@piscinaswilde` está vinculada a la **Página de Facebook** *Piscinas Wilde* (`PiscinasenWilde`).
 
-### Paso 2 — Meta Developers (`IG_USER_ID` y `META_ACCESS_TOKEN`)
-- [ ] Crear app tipo **Negocios (Business)** en https://developers.facebook.com/apps
-- [ ] Obtener `IG_USER_ID` (el ID de tu cuenta profesional de Instagram)
-- [ ] Obtener `META_ACCESS_TOKEN` (ideal: Usuario del sistema, sin vencimiento)
+### Paso 2 — Meta Developers (`IG_USER_ID` y `META_ACCESS_TOKEN`) ✅
+- [x] Crear app tipo **Negocios (Business)** (`Piscinas Wilde Bot`, App ID `1174445395078553`)
+- [x] Obtener `IG_USER_ID` (`17841427228910753`)
+- [x] Obtener `META_ACCESS_TOKEN` (token extendido a 60 días vía Graph API Explorer)
 
 *(Detalle técnico guardado en [docs/SETUP_META_IG.md](docs/SETUP_META_IG.md))*
 
-### Paso 3 — Cloudinary (ya lo tenés por la web)
-- [ ] Copiar `CLOUDINARY_CLOUD_NAME`
-- [ ] Copiar `CLOUDINARY_API_KEY`
-- [ ] Copiar `CLOUDINARY_API_SECRET`
+### Paso 3 — Cloudinary ✅
+- [x] Copiar `CLOUDINARY_CLOUD_NAME` (`llrn8duu`)
+- [x] Copiar `CLOUDINARY_API_KEY`
+- [x] Copiar `CLOUDINARY_API_SECRET`
 
-### Paso 4 — Gemini AI *(opcional, gratis)*
+### Paso 4 — Gemini AI *(opcional, gratis sin tarjeta)*
 - [ ] Crear `GEMINI_API_KEY` en https://aistudio.google.com/apikey
 
 ### Paso 5 — Cargar las claves en GitHub
-- [ ] Ir a `GitHub → pw-ig-bot → Settings → Secrets and variables → Actions`
-- [ ] Cargar cada clave como **Repository secret**
-- [ ] Dejar `DRY_RUN` en `true` para la primera prueba
+- [x] Cargar `IG_USER_ID` y `META_ACCESS_TOKEN` en GitHub Secrets
+- [x] Cargar las 3 claves de `CLOUDINARY_*` en GitHub Secrets
+- [ ] *(Opcional)* Cargar `GEMINI_API_KEY` en GitHub Secrets
+- [ ] Dejar `DRY_RUN` en `true` para la primera prueba (por defecto ya corre en `true`)
 
 ### Paso 6 — Probar y encender
 - [ ] Correr prueba manual desde `GitHub → Actions → Publicación diaria Instagram → Run workflow` (`dry_run = true`)
