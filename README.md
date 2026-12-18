@@ -1,43 +1,56 @@
-# pw-ig-bot — Robot de Marketing y Ventas en Instagram para Piscinas Wilde
+# Piscinas Wilde — Bot de Instagram (`pw-ig-bot`)
 
-Este proyecto es independiente de la web `piscinas-wilde`. Su objetivo no es "publicar por publicar", sino funcionar como un **Director de Marketing + Copywriter + Diseñador + Analista de Ventas** diario para **@piscinaswilde** (Wilde, Avellaneda, Quilmes, Lanús, Berazategui y Zona Sur).
+Bot en **Node.js** (no hace falta Python: hace lo mismo y usa el mismo lenguaje que tu web `piscinas-wilde`).  
+Corre **gratis en la nube (GitHub Actions)**, así tu PC puede estar apagada.
 
-## ¿Qué hace todos los días?
-1. **Investiga el nicho en Argentina**: analiza la estación real (verano, otoño, invierno, primavera), búsquedas vivas en Google Argentina y tus propias métricas de Instagram (`data/insights.json`).
-2. **Aplica un embudo semanal orientado a vender**:
-   - **Lunes (`DOLOR` · Reel)**: ataca pérdidas, agua verde, bomba ruidosa o pintura saltada (PAS).
-   - **Martes (`AUTORIDAD` · Carrusel)**: guía técnica guardable que demuestra oficio real.
-   - **Miércoles (`PRUEBA_SOCIAL` · Post)**: obra real terminada en Zona Sur.
-   - **Jueves (`OBJECION` · Carrusel)**: hormigón vs. fibra, por qué lo barato sale caro.
-   - **Viernes (`URGENCIA_ESTACIONAL` · Reel)**: oportunidad de temporada + llamado pre-finde.
-   - **Sábado (`DESEO` · Reel)**: iluminación LED nocturna y patio transformado.
-   - **Domingo (`CIERRE` · Post)**: oferta sin fricción (presupuesto sin cargo + palabra clave + WhatsApp).
-3. **Diseña la pieza visual real**:
-   - **Post / Carrusel 4:5 (1080×1350)** con Sharp + SVG sobre tus fotos reales.
-   - **Reel vertical 9:16 (1080×1920)** con FFmpeg: si hay videos en `assets/videos/`, les pone overlays comerciales y CTA; si solo hay fotos, arma un Reel dinámico con movimiento Ken Burns y guion en 4 escenas.
-4. **Escribe copy persuasivo en voseo argentino** con gancho fuerte, código de campaña (`PW-YYMMDD-...`), palabra clave medible (`HORMIGON`, `REFORMA`, `PERDIDA`, etc.) y CTA a WhatsApp `11 6976-4506`.
-5. **Publica en Instagram (fotos, carruseles y Reels)** via Meta Graph API y **aprende cada semana** de tus métricas reales (priorizando *comentarios > compartidos > guardados > likes*).
+## Qué hace
+- Todos los días a las **19:00 hs (Argentina)** elige una publicación pensada para **vender** (dolor, autoridad, obra real, objeciones, urgencia de temporada, deseo y cierre a WhatsApp `11 6976-4506`).
+- Crea la imagen (4:5), carrusel (4 slides) o Reel (9:16) y el texto en voseo argentino.
+- Sube el archivo a Cloudinary y lo publica en `@piscinaswilde` por Meta Graph API.
+- Los lunes a las **09:00 hs** lee tus métricas para aprender qué trae más consultas.
 
-## Comandos rápidos
+---
+
+## Checklist para conectarlo (vamos uno por uno)
+
+### Paso 1 — Instagram y Facebook listos
+- [ ] `@piscinaswilde` está en modo **Cuenta Profesional** (Empresa o Creador).
+- [ ] `@piscinaswilde` está vinculada a una **Página de Facebook** de Piscinas Wilde.
+
+### Paso 2 — Meta Developers (`IG_USER_ID` y `META_ACCESS_TOKEN`)
+- [ ] Crear app tipo **Negocios (Business)** en https://developers.facebook.com/apps
+- [ ] Obtener `IG_USER_ID` (el ID de tu cuenta profesional de Instagram)
+- [ ] Obtener `META_ACCESS_TOKEN` (ideal: Usuario del sistema, sin vencimiento)
+
+*(Detalle técnico guardado en [docs/SETUP_META_IG.md](docs/SETUP_META_IG.md))*
+
+### Paso 3 — Cloudinary (ya lo tenés por la web)
+- [ ] Copiar `CLOUDINARY_CLOUD_NAME`
+- [ ] Copiar `CLOUDINARY_API_KEY`
+- [ ] Copiar `CLOUDINARY_API_SECRET`
+
+### Paso 4 — Gemini AI *(opcional, gratis)*
+- [ ] Crear `GEMINI_API_KEY` en https://aistudio.google.com/apikey
+
+### Paso 5 — Cargar las claves en GitHub
+- [ ] Ir a `GitHub → pw-ig-bot → Settings → Secrets and variables → Actions`
+- [ ] Cargar cada clave como **Repository secret**
+- [ ] Dejar `DRY_RUN` en `true` para la primera prueba
+
+### Paso 6 — Probar y encender
+- [ ] Correr prueba manual desde `GitHub → Actions → Publicación diaria Instagram → Run workflow` (`dry_run = true`)
+- [ ] Revisar las imágenes / Reel generados
+- [ ] Cambiar `DRY_RUN` a `false` para que publique solo todos los días
+
+### Paso 7 — Fotos y videos limpios
+- [ ] Reemplazar las fotos temporales con marca de agua (`obra-sala-maquinas.jpg`, `obra-terminada-escalera.jpg`)
+- [ ] Agregar tus fotos reales en `assets/photos/` y videos reales en `assets/videos/` (o activar Cloudinary)
+
+---
+
+## Comandos locales (solo si querés probar en tu PC)
 ```bash
-npm.cmd run check     # Verifica fotos, videos, FFmpeg, Gemini, Cloudinary y Meta
-npm.cmd run plan      # Genera el plan comercial semanal completo en output/weekly-plan.md
-npm.cmd run preview   # Genera hoy una pieza real (PNGs o MP4 + caption + estrategia) sin publicar
-npm.cmd run publish   # Genera y publica en Instagram (requiere DRY_RUN=false y tokens)
-npm.cmd run insights  # Baja métricas reales de Meta y actualiza el aprendizaje
+npm.cmd run check     # Ver estado del robot
+npm.cmd run plan      # Ver plan semanal en output/weekly-plan.md
+npm.cmd run preview   # Generar hoy una publicación de prueba sin publicar
 ```
-
-Podés forzar un formato o pilar para probar:
-```bash
-node src/index.js --mode=preview --format=CAROUSEL --pillar=AUTORIDAD
-node src/index.js --mode=preview --format=REEL --pillar=DOLOR
-```
-
-## Cómo agregar tus fotos y videos nuevos
-- Poné fotos reales en `assets/photos/` (JPG/PNG/WEBP).
-- Poné videos reales en `assets/videos/` (MP4/MOV/WEBM).
-- Opcional: describilas en `assets/catalog.json` para que el robot sepa exactamente qué obra, zona y servicio muestra cada archivo.
-- O activá `CLOUDINARY_SOURCE_ENABLED=true` para leer directo desde tu carpeta de Cloudinary.
-
-## Próxima conexión
-Seguí la guía [docs/SETUP_META_IG.md](docs/SETUP_META_IG.md) para conectar Instagram + Meta Graph API, Cloudinary y Gemini AI (opcional, gratis) y dejarlo corriendo solo todos los días en GitHub Actions.
