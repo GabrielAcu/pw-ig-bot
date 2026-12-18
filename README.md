@@ -29,14 +29,14 @@ Corre **gratis en la nube (GitHub Actions)**, así tu PC puede estar apagada.
 - [x] Copiar `CLOUDINARY_API_KEY`
 - [x] Copiar `CLOUDINARY_API_SECRET`
 
-### Paso 4 — Gemini AI *(opcional, gratis sin tarjeta)*
-- [ ] Crear `GEMINI_API_KEY` en https://aistudio.google.com/apikey
+### Paso 4 — Gemini AI *(opcional, gratis sin tarjeta)* ✅
+- [x] Crear `GEMINI_API_KEY` en https://aistudio.google.com/apikey
 
-### Paso 5 — Cargar las claves en GitHub
+### Paso 5 — Cargar las claves en GitHub ✅
 - [x] Cargar `IG_USER_ID` y `META_ACCESS_TOKEN` en GitHub Secrets
 - [x] Cargar las 3 claves de `CLOUDINARY_*` en GitHub Secrets
-- [ ] *(Opcional)* Cargar `GEMINI_API_KEY` en GitHub Secrets
-- [ ] Dejar `DRY_RUN` en `true` para la primera prueba (por defecto ya corre en `true`)
+- [x] Cargar `GEMINI_API_KEY` en GitHub Secrets
+- [x] Dejar `DRY_RUN` en `true` para la primera prueba (por defecto ya corre en `true`)
 
 ### Paso 6 — Probar y encender
 - [ ] Correr prueba manual desde `GitHub → Actions → Publicación diaria Instagram → Run workflow` (`dry_run = true`)
