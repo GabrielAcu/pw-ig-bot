@@ -126,9 +126,10 @@ export function selectMediaForBrief({ library, service, format, history, count =
     for (const f of used) recentFiles.set(f, idx + 1);
   });
 
-  const pool = format === 'REEL' && library.videos.length > 0 && count === 1
-    ? library.videos
-    : library.photos;
+  // Si el formato es REEL y hay videos reales en assets/videos (o Cloudinary), priorizamos un video real
+  const useRealVideo = format === 'REEL' && library.videos.length > 0;
+  const pool = useRealVideo ? library.videos : library.photos;
+  const targetCount = useRealVideo ? 1 : count;
 
   const targetTags = new Set(service?.tags || []);
 
@@ -141,7 +142,7 @@ export function selectMediaForBrief({ library, service, format, history, count =
   });
 
   scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, Math.min(count, scored.length)).map((s) => s.asset);
+  return scored.slice(0, Math.min(targetCount, scored.length)).map((s) => s.asset);
 }
 
 // Si un asset viene de Cloudinary, lo bajamos a un buffer temporal para procesarlo con Sharp/FFmpeg

@@ -1,6 +1,102 @@
 {
   "assets": [
     {
+      "file": "puesta-punto-01-antes-agua-verde.jpg",
+      "type": "photo",
+      "title": "Antes: pileta abandonada con agua verde y hojas",
+      "location": "Zona Sur",
+      "tags": ["limpieza", "mantenimiento", "verano", "remodelacion", "pintura"],
+      "description": "Estado inicial real antes de nuestra puesta a punto de verano: agua completamente verde, suciedad acumulada en el fondo y borde percudido."
+    },
+    {
+      "file": "puesta-punto-02-antes-detalle-verde.jpg",
+      "type": "photo",
+      "title": "Antes: detalle de agua turbia y algas en pared",
+      "location": "Zona Sur",
+      "tags": ["limpieza", "mantenimiento", "verano", "filtro"],
+      "description": "Primer plano de agua verde y algas adheridas antes de la limpieza profunda y balance químico."
+    },
+    {
+      "file": "puesta-punto-03-antes-vereda-sucia.jpg",
+      "type": "photo",
+      "title": "Antes: vereda atérmica percudida y pileta sin mantenimiento",
+      "location": "Wilde",
+      "tags": ["limpieza", "mantenimiento", "remodelacion", "verano"],
+      "description": "Piscina y borde atérmico ennegrecido antes del hidrolavado profundo y recuperación integral."
+    },
+    {
+      "file": "puesta-punto-04-proceso-hidrolavado.jpg",
+      "type": "photo",
+      "title": "En proceso: vaciado e hidrolavado profundo del vaso",
+      "location": "Zona Sur",
+      "tags": ["limpieza", "mantenimiento", "pintura", "remodelacion"],
+      "description": "Trabajo real en obra: vaciado completo e hidrolavado a presión de paredes, escalera y fondo para preparar la superficie."
+    },
+    {
+      "file": "puesta-punto-05-proceso-limpieza-vaso.jpg",
+      "type": "photo",
+      "title": "Limpieza profunda de vaso y recuperación de borde atérmico",
+      "location": "Zona Sur",
+      "tags": ["limpieza", "mantenimiento", "pintura", "remodelacion"],
+      "description": "Avance real de la puesta a punto: vaso vaciado y limpiado a fondo, listo para pintura."
+    },
+    {
+      "file": "puesta-punto-06-filtro-caneria.jpg",
+      "type": "photo",
+      "title": "Revisión de filtro, uniones y cañerías de bombeo",
+      "location": "Avellaneda",
+      "tags": ["sala_maquinas", "bomba", "filtro", "filtraciones", "reparacion"],
+      "description": "Control técnico de conexiones, uniones dobles, filtro y cañería para asegurar buena aspiración y cero pérdidas."
+    },
+    {
+      "file": "puesta-punto-07-pintura-paredes.jpg",
+      "type": "photo",
+      "title": "Pintura profesional en proceso — paredes renovadas",
+      "location": "Zona Sur",
+      "tags": ["pintura", "remodelacion", "verano", "limpieza"],
+      "description": "Aplicación de pintura específica para piscinas sobre superficie correctamente hidrolavada y preparada."
+    },
+    {
+      "file": "puesta-punto-08-vereda-blanca-pintura.jpg",
+      "type": "photo",
+      "title": "Vereda atérmica recuperada al blanco + pintura azul",
+      "location": "Wilde",
+      "tags": ["pintura", "remodelacion", "limpieza", "verano", "terminada"],
+      "description": "Cambio impactante en la puesta a punto: losetas atérmicas recuperadas al blanco original y pintura azul prolija."
+    },
+    {
+      "file": "puesta-punto-09-avance-pintura-azul.jpg",
+      "type": "photo",
+      "title": "Avance de pintura de piscina antes de las fiestas",
+      "location": "Quilmes",
+      "tags": ["pintura", "remodelacion", "verano"],
+      "description": "Paredes terminadas con pintura de alta resistencia química y bordes impecables para estrenar este verano."
+    },
+    {
+      "file": "puesta-punto-10-borde-atermico-limpio.jpg",
+      "type": "photo",
+      "title": "Borde atérmico recuperado y limpieza integral",
+      "location": "Zona Sur",
+      "tags": ["limpieza", "remodelacion", "pintura", "verano"],
+      "description": "Resultado del hidrolavado profundo sobre solárium atérmico y preparación completa del vaso."
+    },
+    {
+      "file": "reel-hidrolavado-limpieza-fondo.mp4",
+      "type": "video",
+      "title": "Video real: hidrolavado a presión del fondo sucio",
+      "location": "Zona Sur",
+      "tags": ["limpieza", "mantenimiento", "pintura", "remodelacion", "verano"],
+      "description": "Video real en obra limpiando a presión el barro y algas del fondo para dejar la pileta lista para pintar y llenar."
+    },
+    {
+      "file": "reel-antes-pileta-verde.mp4",
+      "type": "video",
+      "title": "Video real: así recibimos una pileta verde antes de recuperarla",
+      "location": "Zona Sur",
+      "tags": ["limpieza", "mantenimiento", "verano", "filtraciones"],
+      "description": "Estado real de una pileta abandonada antes de nuestra puesta a punto express para el verano."
+    },
+    {
       "file": "obra-pintura-escalera.jpg",
       "type": "photo",
       "title": "Piscina terminada con escalera romana y LEDs",
@@ -9,19 +105,11 @@
       "description": "Obra real terminada: escalera romana de todo el ancho, skimmer nuevo, bordes atérmicos y luces LED."
     },
     {
-      "file": "obra-sala-maquinas.jpg",
-      "type": "photo",
-      "title": "Sala de máquinas, filtro, llaves y tablero",
-      "location": "Avellaneda",
-      "tags": ["sala_maquinas", "bomba", "filtro", "electricidad", "reparacion", "limpieza"],
-      "description": "Instalación prolija de filtro multivía, bomba autocebante, 3 llaves esféricas y tablero eléctrico."
-    },
-    {
       "file": "obra-luces-nocturna.jpg",
       "type": "photo",
       "title": "Iluminación nocturna LED subacuática",
       "location": "Quilmes",
-      "tags": ["nocturna", "iluminacion", "remodelacion", "limpieza", "verano", "fibra"],
+      "tags": ["nocturna", "iluminacion", "remodelacion", "limpieza", "verano"],
       "description": "Piscina iluminada de noche con circuito 12V seguro, agua cristalina y bordes renovados."
     },
     {
@@ -47,14 +135,6 @@
       "location": "Berazategui",
       "tags": ["detalle", "pintura", "remodelacion", "filtraciones", "terminada"],
       "description": "Detalle de pintura impermeable azul, boquillas de retorno y vereda atérmica antideslizante."
-    },
-    {
-      "file": "obra-terminada-escalera.jpg",
-      "type": "photo",
-      "title": "Piscina terminada lista para disfrutar",
-      "location": "Wilde Centro",
-      "tags": ["terminada", "escalera", "fibra", "pintura", "verano", "hormigon"],
-      "description": "Piscina pintada y lista para disfrutar con escalera interna, barrefondo y borde atérmico."
     }
   ]
 }

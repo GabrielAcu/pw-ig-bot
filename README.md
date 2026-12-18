@@ -43,9 +43,9 @@ Corre **gratis en la nube (GitHub Actions)**, así tu PC puede estar apagada.
 - [ ] Revisar las imágenes / Reel generados
 - [ ] Cambiar `DRY_RUN` a `false` para que publique solo todos los días
 
-### Paso 7 — Fotos y videos limpios
-- [ ] Reemplazar las fotos temporales con marca de agua (`obra-sala-maquinas.jpg`, `obra-terminada-escalera.jpg`)
-- [ ] Agregar tus fotos reales en `assets/photos/` y videos reales en `assets/videos/` (o activar Cloudinary)
+### Paso 7 — Fotos y videos limpios ✅
+- [x] Reemplazar las fotos temporales con marca de agua (`obra-sala-maquinas.jpg`, `obra-terminada-escalera.jpg`)
+- [x] Agregar tus 10 fotos reales y 2 videos MP4 reales de puesta a punto/hidrolavado/pintura en `assets/photos/` y `assets/videos/`
 
 ---
 
