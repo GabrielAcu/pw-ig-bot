@@ -1,0 +1,21 @@
+{
+  "name": "pw-ig-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sistema inteligente de marketing y publicación diaria (posts, carruseles y Reels) en Instagram para Piscinas Wilde, enfocado en generar consultas y ventas.",
+  "scripts": {
+    "preview": "node src/index.js --mode=preview",
+    "publish": "node src/index.js --mode=publish",
+    "plan": "node src/index.js --mode=plan",
+    "insights": "node src/index.js --mode=insights",
+    "check": "node src/index.js --mode=check"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "sharp": "^0.34.5"
+  },
+  "optionalDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0"
+  }
+}

@@ -1,0 +1,302 @@
+import path from 'node:path';
+import sharp from 'sharp';
+import { BRAND } from '../../config/brand.js';
+import { resolveAssetToLocalFile } from '../media/library.js';
+
+const POST_W = 1080;
+const POST_H = 1350;
+
+function escapeXml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function wrapText(text = '', maxCharsPerLine = 22, maxLines = 4) {
+  const words = String(text).trim().split(/\s+/).filter(Boolean);
+  const lines = [];
+  let current = '';
+
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word;
+    if (candidate.length <= maxCharsPerLine || !current) {
+      current = candidate;
+    } else if (lines.length < maxLines - 1) {
+      lines.push(current);
+      current = word;
+    } else {
+      // Última línea permitida: nunca truncamos palabras; agregamos acá el resto
+      current = candidate;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
+function renderLinesSvg(lines, { x, yStart, lineHeight, fontSize, fill, weight = 800, anchor = 'start', opacity = 1 }) {
+  return lines
+    .map(
+      (line, idx) =>
+        `<text x="${x}" y="${yStart + idx * lineHeight}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="${fontSize}" font-weight="${weight}" fill="${fill}" fill-opacity="${opacity}" text-anchor="${anchor}">${escapeXml(line)}</text>`
+    )
+    .join('\n');
+}
+
+function buildCoverOverlaySvg({ badge, headline, subheadline, accent, slideIndex, totalSlides, width = POST_W, height = POST_H }) {
+  const isReel = height > 1500;
+  const headlineLines = wrapText(headline, isReel ? 18 : 20, 4);
+  const subLines = wrapText(subheadline, 44, 3);
+  const titleSize = isReel ? 72 : 74;
+  const titleLineH = isReel ? 88 : 88;
+  const footerY = height - (isReel ? 220 : 120);
+  const subY = footerY - 64 - (subLines.length - 1) * 42;
+  // titleLastBaseline arriba de subY con buen aire; titleY es la baseline de la 1ª línea
+  const titleY = subY - 58 - (headlineLines.length - 1) * titleLineH;
+  // SVG text sube ~0.78*fontSize por encima de su baseline -> dejamos separación amplia con el badge
+  const badgeY = titleY - Math.round(titleSize * 0.92) - 68;
+  const badgeW = Math.min(width - 140, Math.max(260, badge.length * 16 + 64));
+
+  const progressIndicator = totalSlides > 1
+    ? `<text x="${width - 72}" y="94" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#ffffff" fill-opacity="0.9" text-anchor="end">${slideIndex + 1}/${totalSlides}</text>`
+    : '';
+
+  return `
+<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="topGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#061527" stop-opacity="0.82"/>
+      <stop offset="30%" stop-color="#061527" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="botGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#061527" stop-opacity="0.0"/>
+      <stop offset="38%" stop-color="#061527" stop-opacity="0.72"/>
+      <stop offset="72%" stop-color="#061527" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#061527" stop-opacity="0.98"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="${width}" height="${height}" fill="url(#topGrad)"/>
+  <rect width="${width}" height="${height}" fill="url(#botGrad)"/>
+
+  <!-- Top brand bar -->
+  <rect x="64" y="60" width="52" height="52" rx="14" fill="${accent}"/>
+  <text x="90" y="95" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="25" font-weight="900" fill="#061527" text-anchor="middle">${BRAND.shortName}</text>
+  <text x="132" y="95" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="28" font-weight="800" fill="#ffffff">${escapeXml(BRAND.name.toUpperCase())}</text>
+  ${progressIndicator}
+
+  <!-- Badge -->
+  <rect x="64" y="${badgeY}" width="${badgeW}" height="48" rx="24" fill="${accent}"/>
+  <text x="${64 + badgeW / 2}" y="${badgeY + 32}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="22" font-weight="900" fill="#061527" text-anchor="middle" letter-spacing="1">${escapeXml(badge.toUpperCase())}</text>
+
+  <!-- Main Hook Headline -->
+  ${renderLinesSvg(headlineLines, {
+    x: 64,
+    yStart: titleY,
+    lineHeight: titleLineH,
+    fontSize: titleSize,
+    fill: '#ffffff',
+    weight: 900,
+  })}
+
+  <!-- Subheadline -->
+  ${renderLinesSvg(subLines, {
+    x: 64,
+    yStart: subY,
+    lineHeight: 42,
+    fontSize: 32,
+    fill: '#e2e8f0',
+    weight: 500,
+  })}
+
+  <!-- Footer CTA bar -->
+  <line x1="64" y1="${footerY - 12}" x2="${width - 64}" y2="${footerY - 12}" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+  <text x="64" y="${footerY + 34}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="26" font-weight="800" fill="${accent}">WhatsApp ${escapeXml(BRAND.whatsappDisplay)}</text>
+  <text x="${width - 64}" y="${footerY + 34}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="24" font-weight="600" fill="#cbd5e1" text-anchor="end">${escapeXml(BRAND.instagramHandle)}</text>
+</svg>`.trim();
+}
+
+function buildValueSlideSvg({ badge, headline, subheadline, bullets = [], accent, slideIndex, totalSlides }) {
+  const headlineLines = wrapText(headline, 24, 3);
+  const subLines = wrapText(subheadline, 48, 3);
+  const badgeW = Math.min(POST_W - 140, Math.max(260, badge.length * 16 + 64));
+  const titleY = 290;
+  const subY = titleY + (headlineLines.length - 1) * 74 + 66;
+  let bulletY = subY + (subLines.length - 1) * 42 + 78;
+
+  const bulletsSvg = bullets.slice(0, 4).map((b, i) => {
+    const bLines = wrapText(b, 42, 3);
+    const boxH = Math.max(116, bLines.length * 39 + 54);
+    const currentY = bulletY;
+    bulletY += boxH + 26;
+    const textBlockH = (bLines.length - 1) * 39;
+    const textStartY = currentY + boxH / 2 - textBlockH / 2 + 10;
+    return `
+      <rect x="64" y="${currentY}" width="${POST_W - 128}" height="${boxH}" rx="22" fill="#0f294a" fill-opacity="0.9" stroke="${accent}" stroke-opacity="0.45" stroke-width="2"/>
+      <circle cx="118" cy="${currentY + boxH / 2}" r="24" fill="${accent}"/>
+      <text x="118" y="${currentY + boxH / 2 + 9}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="25" font-weight="900" fill="#061527" text-anchor="middle">${i + 1}</text>
+      ${renderLinesSvg(bLines, {
+        x: 168,
+        yStart: textStartY,
+        lineHeight: 39,
+        fontSize: 29,
+        fill: '#f8fafc',
+        weight: 600,
+      })}`;
+  }).join('\n');
+
+  return `
+<svg width="${POST_W}" height="${POST_H}" viewBox="0 0 ${POST_W} ${POST_H}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="${POST_W}" height="${POST_H}" fill="#061527" fill-opacity="0.86"/>
+  <rect x="64" y="60" width="52" height="52" rx="14" fill="${accent}"/>
+  <text x="90" y="95" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="25" font-weight="900" fill="#061527" text-anchor="middle">${BRAND.shortName}</text>
+  <text x="132" y="95" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="28" font-weight="800" fill="#ffffff">${escapeXml(BRAND.name.toUpperCase())}</text>
+  <text x="${POST_W - 64}" y="95" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#ffffff" text-anchor="end">${slideIndex + 1}/${totalSlides}</text>
+
+  <rect x="64" y="162" width="${badgeW}" height="46" rx="23" fill="${accent}"/>
+  <text x="${64 + badgeW / 2}" y="193" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="21" font-weight="900" fill="#061527" text-anchor="middle">${escapeXml(badge.toUpperCase())}</text>
+
+  ${renderLinesSvg(headlineLines, {
+    x: 64,
+    yStart: titleY,
+    lineHeight: 74,
+    fontSize: 60,
+    fill: '#ffffff',
+    weight: 900,
+  })}
+
+  ${renderLinesSvg(subLines, {
+    x: 64,
+    yStart: subY,
+    lineHeight: 42,
+    fontSize: 30,
+    fill: '#bae6fd',
+    weight: 500,
+  })}
+
+  ${bulletsSvg}
+
+  <line x1="64" y1="${POST_H - 132}" x2="${POST_W - 64}" y2="${POST_H - 132}" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2"/>
+  <text x="64" y="${POST_H - 86}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="25" font-weight="800" fill="${accent}">Deslizá para ver más →</text>
+  <text x="${POST_W - 64}" y="${POST_H - 86}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="24" font-weight="600" fill="#cbd5e1" text-anchor="end">${escapeXml(BRAND.instagramHandle)}</text>
+</svg>`.trim();
+}
+
+function buildCtaSlideSvg({ badge, headline, subheadline, ctaLabel, keyword, accent, slideIndex, totalSlides }) {
+  const headlineLines = wrapText(headline, 21, 3);
+  const subLines = wrapText(subheadline, 36, 4);
+
+  return `
+<svg width="${POST_W}" height="${POST_H}" viewBox="0 0 ${POST_W} ${POST_H}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ctaBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#061527" stop-opacity="0.93"/>
+      <stop offset="100%" stop-color="#0b2f57" stop-opacity="0.94"/>
+    </linearGradient>
+  </defs>
+  <rect width="${POST_W}" height="${POST_H}" fill="url(#ctaBg)"/>
+
+  <rect x="64" y="60" width="52" height="52" rx="14" fill="${accent}"/>
+  <text x="90" y="95" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="25" font-weight="900" fill="#061527" text-anchor="middle">${BRAND.shortName}</text>
+  <text x="132" y="95" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="28" font-weight="800" fill="#ffffff">${escapeXml(BRAND.name.toUpperCase())}</text>
+  <text x="${POST_W - 64}" y="95" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#ffffff" text-anchor="end">${slideIndex + 1}/${totalSlides}</text>
+
+  <rect x="${POST_W / 2 - 200}" y="290" width="400" height="52" rx="26" fill="${accent}"/>
+  <text x="${POST_W / 2}" y="325" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="23" font-weight="900" fill="#061527" text-anchor="middle">${escapeXml(badge.toUpperCase())}</text>
+
+  ${renderLinesSvg(headlineLines, {
+    x: POST_W / 2,
+    yStart: 440,
+    lineHeight: 84,
+    fontSize: 66,
+    fill: '#ffffff',
+    weight: 900,
+    anchor: 'middle',
+  })}
+
+  ${renderLinesSvg(subLines, {
+    x: POST_W / 2,
+    yStart: 440 + headlineLines.length * 84 + 28,
+    lineHeight: 48,
+    fontSize: 33,
+    fill: '#e2e8f0',
+    weight: 500,
+    anchor: 'middle',
+  })}
+
+  <!-- Keyword pill -->
+  <rect x="190" y="830" width="${POST_W - 380}" height="128" rx="28" fill="#0f294a" stroke="${accent}" stroke-width="4"/>
+  <text x="${POST_W / 2}" y="878" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#bae6fd" text-anchor="middle">COMENTÁ ESTA PALABRA</text>
+  <text x="${POST_W / 2}" y="932" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="50" font-weight="900" fill="${accent}" text-anchor="middle">${escapeXml((keyword || 'PRESUPUESTO').toUpperCase())}</text>
+
+  <!-- WhatsApp button -->
+  <rect x="150" y="1008" width="${POST_W - 300}" height="96" rx="48" fill="${accent}"/>
+  <text x="${POST_W / 2}" y="1068" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="34" font-weight="900" fill="#061527" text-anchor="middle">${escapeXml(ctaLabel || `WHATSAPP ${BRAND.whatsappDisplay}`)}</text>
+
+  <text x="${POST_W / 2}" y="${POST_H - 96}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="26" font-weight="600" fill="#cbd5e1" text-anchor="middle">Wilde · Avellaneda · Quilmes · Lanús · Berazategui</text>
+</svg>`.trim();
+}
+
+export async function renderPostImages({ brief, outputDir, tempDir }) {
+  const accent = brief.pillar === 'DOLOR' || brief.pillar === 'URGENCIA_ESTACIONAL' || brief.pillar === 'CIERRE'
+    ? BRAND.brandColors.gold
+    : BRAND.brandColors.cyan;
+
+  const slides = brief.format === 'CAROUSEL' ? brief.slides : [brief.slides[0]];
+  const totalSlides = slides.length;
+  const outputFiles = [];
+
+  for (let i = 0; i < slides.length; i += 1) {
+    const slide = slides[i];
+    const asset = brief.assets[i % brief.assets.length];
+    const localPhotoPath = await resolveAssetToLocalFile(asset, tempDir);
+
+    const svg = slide.kind === 'cta'
+      ? buildCtaSlideSvg({ ...slide, accent, slideIndex: i, totalSlides })
+      : slide.kind === 'value'
+        ? buildValueSlideSvg({ ...slide, accent, slideIndex: i, totalSlides })
+        : buildCoverOverlaySvg({ ...slide, accent, slideIndex: i, totalSlides });
+
+    const outPath = path.join(outputDir, totalSlides > 1 ? `slide-${String(i + 1).padStart(2, '0')}.png` : 'post.png');
+
+    await sharp(localPhotoPath)
+      .resize(POST_W, POST_H, { fit: 'cover', position: 'center' })
+      .composite([{ input: Buffer.from(svg), top: 0, left: 0 }])
+      .png({ quality: 92 })
+      .toFile(outPath);
+
+    outputFiles.push(outPath);
+  }
+
+  return outputFiles;
+}
+
+// Genera un overlay PNG transparente 1080x1920 para superponer sobre Reels con FFmpeg
+export async function renderReelOverlayPng({ scene, accent, index, total, outPath }) {
+  const svg = buildCoverOverlaySvg({
+    badge: scene.badge || 'PISCINAS WILDE',
+    headline: scene.headline || '',
+    subheadline: scene.subheadline || '',
+    accent,
+    slideIndex: index,
+    totalSlides: total,
+    width: 1080,
+    height: 1920,
+  });
+
+  await sharp({
+    create: {
+      width: 1080,
+      height: 1920,
+      channels: 4,
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    },
+  })
+    .composite([{ input: Buffer.from(svg), top: 0, left: 0 }])
+    .png()
+    .toFile(outPath);
+
+  return outPath;
+}

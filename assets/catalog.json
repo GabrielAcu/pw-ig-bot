@@ -1,0 +1,60 @@
+{
+  "assets": [
+    {
+      "file": "obra-pintura-escalera.jpg",
+      "type": "photo",
+      "title": "Piscina terminada con escalera romana y LEDs",
+      "location": "Wilde",
+      "tags": ["hormigon", "pintura", "escalera", "terminada", "remodelacion", "iluminacion"],
+      "description": "Obra real terminada: escalera romana de todo el ancho, skimmer nuevo, bordes atérmicos y luces LED."
+    },
+    {
+      "file": "obra-sala-maquinas.jpg",
+      "type": "photo",
+      "title": "Sala de máquinas, filtro, llaves y tablero",
+      "location": "Avellaneda",
+      "tags": ["sala_maquinas", "bomba", "filtro", "electricidad", "reparacion", "limpieza"],
+      "description": "Instalación prolija de filtro multivía, bomba autocebante, 3 llaves esféricas y tablero eléctrico."
+    },
+    {
+      "file": "obra-luces-nocturna.jpg",
+      "type": "photo",
+      "title": "Iluminación nocturna LED subacuática",
+      "location": "Quilmes",
+      "tags": ["nocturna", "iluminacion", "remodelacion", "limpieza", "verano", "fibra"],
+      "description": "Piscina iluminada de noche con circuito 12V seguro, agua cristalina y bordes renovados."
+    },
+    {
+      "file": "obra-prueba-hidraulica-1.jpg",
+      "type": "photo",
+      "title": "Prueba hidráulica y control sin pérdidas",
+      "location": "Wilde",
+      "tags": ["prueba_hidraulica", "hormigon", "filtraciones", "reparacion", "obra"],
+      "description": "Verificación de estanqueidad previa a pintura, skimmer empotrado y losetas atérmicas."
+    },
+    {
+      "file": "obra-prueba-hidraulica-2.jpg",
+      "type": "photo",
+      "title": "Llenado y prueba activa de retornos",
+      "location": "Lanús",
+      "tags": ["prueba_hidraulica", "hormigon", "filtraciones", "obra", "bomba"],
+      "description": "Control de circulación hidráulica con retornos orientables y borde perimetral nivelado."
+    },
+    {
+      "file": "obra-detalle-retorno.jpg",
+      "type": "photo",
+      "title": "Terminación de pared, retornos y atérmico",
+      "location": "Berazategui",
+      "tags": ["detalle", "pintura", "remodelacion", "filtraciones", "terminada"],
+      "description": "Detalle de pintura impermeable azul, boquillas de retorno y vereda atérmica antideslizante."
+    },
+    {
+      "file": "obra-terminada-escalera.jpg",
+      "type": "photo",
+      "title": "Piscina terminada lista para disfrutar",
+      "location": "Wilde Centro",
+      "tags": ["terminada", "escalera", "fibra", "pintura", "verano", "hormigon"],
+      "description": "Piscina pintada y lista para disfrutar con escalera interna, barrefondo y borde atérmico."
+    }
+  ]
+}

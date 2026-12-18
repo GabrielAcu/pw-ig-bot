@@ -1,0 +1,36 @@
+name: Actualizar métricas de ventas (Insights IG)
+
+on:
+  schedule:
+    # Todos los lunes a las 09:00 ART (12:00 UTC)
+    - cron: '0 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: Descargar métricas reales y actualizar aprendizaje
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_GRAPH_VERSION: ${{ secrets.META_GRAPH_VERSION || 'v23.0' }}
+        run: npm run insights
+      - name: Guardar aprendizaje en data/insights.json
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "pw-ig-bot"
+            git config user.email "bot@piscinaswilde.local"
+            git add data/history.json data/insights.json
+            git commit -m "chore(bot): actualizar métricas e insights de ventas"
+            git push
+          fi
