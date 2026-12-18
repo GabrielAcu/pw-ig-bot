@@ -9,28 +9,35 @@ import { generateJsonWithGemini } from '../utils/gemini.js';
 // historial anti-repetición + métricas aprendidas + fotos reales.
 // ==============================================================
 
-function pickService({ pillarKey, history, insights }) {
-  const recentServices = (history?.posts || []).slice(-5).map((p) => p.serviceId);
+function pickService({ pillarKey, history, insights, season }) {
+  const recentServices = (history?.posts || []).slice(-4).map((p) => p.serviceId);
   const serviceScores = insights?.serviceScores || {};
+  const seasonPriority = new Set(season?.priorityServices || []);
+  const seasonDeprioritized = new Set(season?.deprioritizedServices || []);
 
   // Afinidad natural pilar <-> servicio
   const pillarAffinity = {
-    DOLOR: ['filtraciones', 'mantenimiento', 'sala_maquinas', 'pintura'],
-    AUTORIDAD: ['hormigon', 'sala_maquinas', 'filtraciones', 'remodelacion'],
-    PRUEBA_SOCIAL: ['remodelacion', 'hormigon', 'iluminacion', 'pintura'],
-    OBJECION: ['hormigon', 'fibra', 'remodelacion', 'filtraciones'],
-    URGENCIA_ESTACIONAL: ['mantenimiento', 'pintura', 'filtraciones', 'hormigon'],
-    DESEO: ['iluminacion', 'hormigon', 'fibra', 'remodelacion'],
-    CIERRE: ['hormigon', 'remodelacion', 'fibra', 'sala_maquinas'],
+    DOLOR: ['mantenimiento', 'filtraciones', 'sala_maquinas', 'pintura'],
+    AUTORIDAD: ['sala_maquinas', 'filtraciones', 'mantenimiento', 'remodelacion', 'hormigon'],
+    PRUEBA_SOCIAL: ['remodelacion', 'pintura', 'iluminacion', 'mantenimiento', 'hormigon'],
+    OBJECION: ['filtraciones', 'sala_maquinas', 'pintura', 'remodelacion', 'hormigon', 'fibra'],
+    URGENCIA_ESTACIONAL: ['mantenimiento', 'filtraciones', 'sala_maquinas', 'pintura'],
+    DESEO: ['iluminacion', 'remodelacion', 'pintura', 'mantenimiento', 'hormigon'],
+    CIERRE: ['mantenimiento', 'filtraciones', 'sala_maquinas', 'pintura', 'remodelacion'],
   };
 
+  // Si la estación excluye ciertos servicios (ej. excavar hormigón en pleno verano), los filtramos salvo que no queden opciones
+  const eligible = SERVICES.filter((s) => !seasonDeprioritized.has(s.id));
+  const pool = eligible.length ? eligible : SERVICES;
+
   const preferred = new Set(pillarAffinity[pillarKey] || []);
-  const candidates = SERVICES.map((svc) => {
+  const candidates = pool.map((svc) => {
     const affinityBonus = preferred.has(svc.id) ? 6 : 0;
+    const seasonBonus = seasonPriority.has(svc.id) ? 10 : 0;
     const insightBonus = Number(serviceScores[svc.id] || 0) * 0.4;
     const repeatCount = recentServices.filter((s) => s === svc.id).length;
-    const repeatPenalty = repeatCount * 7;
-    const score = svc.priority + affinityBonus + insightBonus - repeatPenalty + Math.random() * 1.5;
+    const repeatPenalty = repeatCount * 8;
+    const score = svc.priority + affinityBonus + seasonBonus + insightBonus - repeatPenalty + Math.random() * 1.5;
     return { svc, score };
   });
 
@@ -85,8 +92,12 @@ function buildLocalCreative({ pillar, service, format, assets, research, campaig
         ? '3 cosas que definen una pileta de hormigón'
         : service.id === 'sala_maquinas'
           ? 'Así se arma una sala de máquinas prolija'
-          : 'Por qué una prueba hidráulica te ahorra fortunas',
-      subheadline: 'Lo que no se ve es lo que la hace durar décadas.',
+          : service.id === 'mantenimiento'
+            ? '3 motivos por los que tu agua se pone verde'
+            : service.id === 'pintura'
+              ? 'El secreto para que la pintura no se ampolle'
+              : 'Por qué una prueba hidráulica te ahorra fortunas',
+      subheadline: 'Lo que no se ve es lo que te ahorra dolores de cabeza.',
     },
     PRUEBA_SOCIAL: {
       headline: `Obra real terminada en ${zone}`,
@@ -282,7 +293,8 @@ REGLAS ESTRICTAS:
 ${BRAND.truthRules.map((r) => `- ${r}`).join('\n')}
 - El gancho visual (headline) debe ser corto, brutal y frenar el scroll (máximo 9 palabras).
 - Primera línea del caption: gancho potente antes del "...más".
-- Usá 5 a 7 hashtags locales + nicho (NO spam).
+- Incluí palabras clave SEO naturales dentro del texto del caption (ej. "limpieza de piscinas en Wilde", "reparación de bombas en Avellaneda", "puesta a punto en Quilmes/Lanús/Berazategui").
+- Usá entre 10 y 12 hashtags bien segmentados: mitad barrios de Zona Sur (#PiscinasWilde #Wilde #Avellaneda #Quilmes #Lanus #Berazategui #ZonaSur) y mitad del problema/servicio puntual (sin llegar a 30 hashtags spam).
 - Incluí al final del caption: "Ref: ${campaignCode}".
 
 Devolvé ÚNICAMENTE JSON válido con esta estructura exacta:
@@ -312,7 +324,7 @@ Devolvé ÚNICAMENTE JSON válido con esta estructura exacta:
   if (!ai || !ai.headline || !ai.caption) return null;
 
   const hashtags = Array.isArray(ai.hashtags) && ai.hashtags.length
-    ? ai.hashtags.slice(0, 7).map((h) => (h.startsWith('#') ? h : `#${h}`))
+    ? [...new Set([...ai.hashtags.map((h) => (h.startsWith('#') ? h : `#${h}`)), ...buildHashtags(service.id, ai.zone || primary?.location)])].slice(0, 12)
     : buildHashtags(service.id, ai.zone || primary?.location);
 
   const waMessage = `Hola Piscinas Wilde! Vi su publicación (${campaignCode}) sobre ${service.shortName} en IG y quiero pedir presupuesto sin cargo.`;
@@ -346,7 +358,7 @@ export async function createDailyBrief({ dateParts, library, history, insights, 
     : WEEKLY_FUNNEL[dateParts.weekdayIndex] || 'CIERRE';
   const pillar = PILLARS[pillarKey];
 
-  const service = pickService({ pillarKey, history, insights });
+  const service = pickService({ pillarKey, history, insights, season: research.season });
   const format = chooseFormat({ pillarKey, library, insights, forcedFormat });
   const neededAssets = format === 'CAROUSEL' ? 4 : format === 'REEL' ? 3 : 1;
   const assets = selectMediaForBrief({ library, service, format, history, count: neededAssets });

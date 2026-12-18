@@ -89,17 +89,18 @@ export const WEEKLY_FUNNEL = {
   0: 'CIERRE',              // Domingo: cierre directo con presupuesto sin cargo
 };
 
-// Reglas de hashtags (estrategia actual IG: 5-8 hashtags hiper-relevantes, CERO spam)
+// Reglas de hashtags (estrategia actual IG para negocio local: 10-12 hashtags quirúrgicos,
+// combinando barrios de Zona Sur + problema urgente + servicio, sin caer en 30 hashtags spam)
 export const HASHTAG_CLUSTERS = {
-  local: ['#Wilde', '#Avellaneda', '#Quilmes', '#Lanus', '#Berazategui', '#ZonaSur', '#PiscinasWilde'],
-  hormigon: ['#PiscinasDeHormigon', '#PiletasDeHormigon', '#ConstruccionDePiscinas'],
-  fibra: ['#PiscinasDeFibra', '#PiletasDeFibra', '#InstalacionDePiscinas'],
-  remodelacion: ['#RemodelacionDePiscinas', '#ReparacionDePiletas', '#PinturaDePiscinas'],
-  filtraciones: ['#Filtraciones', '#PerdidasDeAgua', '#ReparacionDePiscinas'],
-  sala_maquinas: ['#FiltroDePiscina', '#BombaDePiscina', '#SalaDeMaquinas'],
-  pintura: ['#PinturaDePiscinas', '#RenovaTuPileta', '#PiletasArgentina'],
-  mantenimiento: ['#MantenimientoDePiscinas', '#AguaCristalina', '#LimpiezaDePiletas'],
-  iluminacion: ['#IluminacionLED', '#PiscinasDeNoche', '#PatioYVerano'],
+  local: ['#PiscinasWilde', '#Wilde', '#Avellaneda', '#Quilmes', '#Lanus', '#Berazategui', '#ZonaSur', '#BuenosAires'],
+  hormigon: ['#PiscinasDeHormigon', '#PiletasDeHormigon', '#ConstruccionDePiscinas', '#PiletasZonaSur', '#ObrasZonaSur'],
+  fibra: ['#PiscinasDeFibra', '#PiletasDeFibra', '#InstalacionDePiscinas', '#PiletasZonaSur', '#VeranoEnCasa'],
+  remodelacion: ['#RemodelacionDePiscinas', '#ReparacionDePiletas', '#PinturaDePiscinas', '#PuestaAPunto', '#PiletasZonaSur'],
+  filtraciones: ['#Filtraciones', '#PerdidasDeAgua', '#ReparacionDePiletas', '#ReparacionDePiscinas', '#PiletasZonaSur'],
+  sala_maquinas: ['#FiltroDePiscina', '#BombaDePiscina', '#ReparacionDeBombas', '#SalaDeMaquinas', '#MantenimientoDePiletas'],
+  pintura: ['#PinturaDePiscinas', '#PinturaDePiletas', '#RenovaTuPileta', '#PuestaAPunto', '#PiletasZonaSur'],
+  mantenimiento: ['#LimpiezaDePiletas', '#MantenimientoDePiscinas', '#AguaVerde', '#AguaCristalina', '#PuestaAPunto'],
+  iluminacion: ['#IluminacionLED', '#PiscinasDeNoche', '#LucesDePiscina', '#RemodelacionDePiscinas', '#VeranoEnCasa'],
 };
 
 export function buildHashtags(serviceId, location = 'Zona Sur') {
@@ -107,9 +108,9 @@ export function buildHashtags(serviceId, location = 'Zona Sur') {
   const locTag = `#${location.replace(/\s+/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')}`;
   if (!localTags.includes(locTag) && location !== 'Zona Sur') localTags.push(locTag);
   for (const tag of HASHTAG_CLUSTERS.local) {
-    if (localTags.length >= 4) break;
+    if (localTags.length >= 6) break;
     if (!localTags.includes(tag)) localTags.push(tag);
   }
-  const nicheTags = (HASHTAG_CLUSTERS[serviceId] || HASHTAG_CLUSTERS.hormigon).slice(0, 3);
-  return [...localTags, ...nicheTags].slice(0, 7);
+  const nicheTags = (HASHTAG_CLUSTERS[serviceId] || HASHTAG_CLUSTERS.mantenimiento).slice(0, 5);
+  return [...new Set([...localTags, ...nicheTags])].slice(0, 11);
 }

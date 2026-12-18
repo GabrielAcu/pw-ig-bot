@@ -204,20 +204,36 @@ export const SERVICES = [
 ];
 
 // Estacionalidad real en Argentina (Hemisferio Sur)
+// Controla qué servicios venden HOY según el mes real del año.
 export function getArgentinaSeason(month1to12) {
   if ([12, 1, 2].includes(month1to12)) {
+    const isDecember = month1to12 === 12;
     return {
       key: 'verano',
-      label: 'Verano (Temporada Alta)',
+      label: isDecember ? 'Diciembre — Puesta a Punto y Urgencias de Verano' : 'Verano (Temporada Alta)',
       buyerMindset:
-        'Urgencia máxima: calor, pileta verde, bombas que fallan, pérdidas urgentes, pintura rápida y ganas de disfrutar hoy.',
+        'NADIE arranca a excavar una pileta de cero en pleno verano: hoy los clientes están desesperados por recuperar agua verde, arreglar bombas/filtros, frenar pérdidas, pintar rápido y dejar la pileta lista para disfrutar YA (fiestas y fines de semana).',
+      // Servicios que traen trabajo INMEDIATO esta semana
+      priorityServices: ['mantenimiento', 'filtraciones', 'sala_maquinas', 'pintura', 'remodelacion', 'iluminacion'],
+      // Construcción desde cero se pausa en pleno verano para no desperdiciar publicaciones
+      deprioritizedServices: ['hormigon', 'fibra'],
       angleFocus: [
-        'Resolvé tu problema de agua verde, pérdida o bomba antes del próximo finde',
-        'Puestas a punto, luces LED para noches de verano y mantenimiento',
-        'Reservar visita técnica para reparaciones rápidas o planificar obra',
+        isDecember
+          ? 'Puesta a punto express antes de las fiestas: agua cristalina, barrefondo y balance químico'
+          : 'Recuperación de agua verde y limpieza profunda antes del fin de semana',
+        'Reparación rápida de bombas, filtros, llaves, cambio de arena/carga filtrante y tableros',
+        'Detección y solución definitiva de pérdidas/filtraciones para dejar de tirar agua todos los días',
+        'Pintura profesional e iluminación LED 12V para disfrutar la pileta de día y de noche',
       ],
-      seasonalCta: 'Escribinos hoy por WhatsApp y decinos qué necesitás resolver antes del finde.',
-      trendQueries: ['piscina agua verde solucion', 'reparar perdida pileta', 'pintura para piletas', 'construccion piletas zona sur'],
+      seasonalCta: isDecember
+        ? 'Tenemos cupos disponibles esta semana en Wilde, Avellaneda, Quilmes, Lanús y Berazategui. Mandanos foto de tu pileta por WhatsApp y te presupuestamos sin cargo.'
+        : 'Tenemos turnos disponibles esta semana en Zona Sur. Mandanos foto o video de tu pileta por WhatsApp y te pasamos presupuesto sin cargo.',
+      trendQueries: [
+        'recuperar agua verde pileta',
+        'limpieza de piletas zona sur',
+        'reparar bomba de pileta',
+        'perdida de agua en pileta solucion',
+      ],
     };
   }
   if ([3, 4, 5].includes(month1to12)) {
@@ -226,6 +242,8 @@ export function getArgentinaSeason(month1to12) {
       label: 'Otoño (Post-Temporada Inteligente)',
       buyerMindset:
         'Fin del calor: el cliente ahora SÍ nota qué le falló en el verano y tiene tiempo de reparar, pintar o planificar la obra sin apuro.',
+      priorityServices: ['remodelacion', 'filtraciones', 'pintura', 'hormigon', 'sala_maquinas'],
+      deprioritizedServices: [],
       angleFocus: [
         'Repará hoy la pérdida o bomba que te amargó el verano',
         'El mejor momento para pintar y remodelar con calma',
@@ -238,9 +256,11 @@ export function getArgentinaSeason(month1to12) {
   if ([6, 7, 8].includes(month1to12)) {
     return {
       key: 'invierno',
-      label: 'Invierno (Preventa Estratégica)',
+      label: 'Invierno (Preventa Estratégica de Obra)',
       buyerMindset:
         'Construcción inteligente: sin colas de verano, mejor disponibilidad de obra y tiempo para llegar a noviembre con el agua llena.',
+      priorityServices: ['hormigon', 'fibra', 'remodelacion', 'filtraciones'],
+      deprioritizedServices: ['mantenimiento'],
       angleFocus: [
         'El que construye en invierno estrena el primer día de calor',
         'Remodelaciones integrales sin perder ni un día de verano',
@@ -254,14 +274,16 @@ export function getArgentinaSeason(month1to12) {
     key: 'primavera',
     label: 'Primavera (Pre-Temporada)',
     buyerMindset:
-      'Cuenta regresiva al verano: la agenda se llena rápido. Quienes quieren piscina nueva o remodelación deciden ahora.',
+      'Cuenta regresiva al verano: la agenda se llena rápido. Puesta a punto, pintura, revisión de filtros y últimas obras para llegar al calor.',
+    priorityServices: ['pintura', 'mantenimiento', 'sala_maquinas', 'hormigon', 'fibra', 'remodelacion'],
+    deprioritizedServices: [],
     angleFocus: [
-      'Últimas semanas para arrancar obra y llegar al verano',
       'Puesta a punto, revisión de filtros/bombas y pintura antes del calor',
-      'Presupuestos de hormigón y fibra con agenda de temporada',
+      'Últimas semanas para arrancar obra y llegar al verano',
+      'Presupuestos de hormigón, fibra y remodelación con agenda de temporada',
     ],
     seasonalCta: 'No esperes a diciembre: escribinos esta semana y reservá diagnóstico.',
-    trendQueries: ['puesta a punto pileta', 'pintar pileta antes del verano', 'cuanto tarda construir una pileta'],
+    trendQueries: ['puesta a punto pileta', 'pintar pileta antes del verano', 'limpieza de piletas'],
   };
 }
 
