@@ -4,8 +4,6 @@ on:
   schedule:
     # 19:00 hora Argentina todos los días (ART = UTC-3 -> 22:00 UTC)
     - cron: '0 22 * * *'
-    # Disparo especial de prueba real hoy 18/12 a las 21:30 ART (= 00:30 UTC del 19/12)
-    - cron: '30 0 19 12 *'
   workflow_dispatch:
     inputs:
       dry_run:
