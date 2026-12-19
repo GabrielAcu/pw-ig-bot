@@ -50,6 +50,12 @@ function chooseFormat({ pillarKey, library, insights, forcedFormat }) {
     return forcedFormat;
   }
 
+  // MODO CRECIMIENTO (por defecto activo mientras la cuenta esté creciendo):
+  // En cuentas chicas (<500 seguidores), Reels es el único formato que Instagram distribuye a NO seguidores.
+  if (process.env.GROWTH_MODE_REELS_ONLY !== 'false') {
+    return 'REEL';
+  }
+
   // Si ya hay suficientes datos de insights y un formato domina claramente, lo favorecemos
   const formatScores = insights?.formatScores || {};
   const bestFormat = Object.entries(formatScores).sort((a, b) => b[1] - a[1])[0];

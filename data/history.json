@@ -1,3 +1,20 @@
 {
-  "posts": []
+  "posts": [
+    {
+      "date": "2026-12-17",
+      "campaignCode": "MANUAL-261217-CAR-AGUA",
+      "pillar": "DOLOR",
+      "format": "CAROUSEL",
+      "serviceId": "mantenimiento",
+      "headline": "¿Tu pileta quedó así? Mirá cómo la recuperamos",
+      "ctaKeyword": "AGUA",
+      "assetsUsed": [
+        "puesta-punto-01-antes-agua-verde.jpg",
+        "reel-antes-pileta-verde.mp4"
+      ],
+      "sourceEngine": "manual",
+      "permalink": "https://www.instagram.com/piscinaswilde/p/DhEtqfflQzW/",
+      "publishedAt": "2026-12-17T23:00:00.000Z"
+    }
+  ]
 }
