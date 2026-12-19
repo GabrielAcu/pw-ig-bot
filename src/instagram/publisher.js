@@ -135,3 +135,37 @@ export async function publishToInstagram({ brief, files }) {
     publishedAt: new Date().toISOString(),
   };
 }
+
+// Publica una Historia (imagen 9:16 o video 9:16) en Instagram vía Meta Graph API
+export async function publishStoryToInstagram({ filePath }) {
+  if (!isMetaConfigured()) {
+    throw new Error('Faltan IG_USER_ID o META_ACCESS_TOKEN. Revisá docs/SETUP_META_IG.md.');
+  }
+  if (!isCloudinaryConfigured()) {
+    throw new Error('Faltan credenciales CLOUDINARY_*. Instagram Graph API requiere URL HTTPS pública.');
+  }
+
+  const igUserId = process.env.IG_USER_ID.trim();
+  const isVideo = filePath.toLowerCase().endsWith('.mp4');
+
+  console.log(`[story] Subiendo Historia (${isVideo ? 'video' : 'imagen'}) a Cloudinary...`);
+  const uploaded = await uploadFileToCloudinary(filePath, isVideo ? 'video' : 'image');
+
+  console.log('[story] Creando contenedor STORIES en Instagram...');
+  const params = isVideo
+    ? { media_type: 'STORIES', video_url: uploaded.url }
+    : { media_type: 'STORIES', image_url: uploaded.url };
+
+  const container = await graphPost(`${igUserId}/media`, params);
+  await waitForContainerReady(container.id, { maxAttempts: isVideo ? 35 : 15, intervalMs: isVideo ? 4000 : 2500 });
+
+  console.log('[story] Publicando Historia en Instagram...');
+  const published = await graphPost(`${igUserId}/media_publish`, {
+    creation_id: container.id,
+  });
+
+  return {
+    igMediaId: published.id,
+    publishedAt: new Date().toISOString(),
+  };
+}

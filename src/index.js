@@ -7,10 +7,10 @@ import { isGeminiEnabled } from './utils/gemini.js';
 import { loadMediaLibrary } from './media/library.js';
 import { researchNiche } from './marketing/researcher.js';
 import { createDailyBrief } from './marketing/strategist.js';
-import { renderPostImages } from './creative/imageRenderer.js';
+import { renderPostImages, renderStoryImage } from './creative/imageRenderer.js';
 import { renderReelVideo, resolveFfmpegPath } from './creative/videoRenderer.js';
 import { isCloudinaryConfigured } from './instagram/cloudinary.js';
-import { isMetaConfigured, publishToInstagram } from './instagram/publisher.js';
+import { isMetaConfigured, publishStoryToInstagram, publishToInstagram } from './instagram/publisher.js';
 import { refreshInsights } from './instagram/insights.js';
 
 function getArg(name, fallback = null) {
@@ -182,11 +182,62 @@ async function runDaily({ publishMode }) {
   console.log('      Historial actualizado en data/history.json\n');
 }
 
+async function runStory({ publishMode }) {
+  const timeZone = process.env.TIMEZONE || 'America/Argentina/Buenos_Aires';
+  const dateParts = getLocalDateParts(timeZone);
+  const dryRun = !publishMode || process.env.DRY_RUN === 'true';
+
+  console.log(`\n=== ${BRAND.name.toUpperCase()} — HISTORIA DIARIA (${dateParts.weekdayName} ${dateParts.isoDate}) ===`);
+  console.log(`Modo: ${dryRun ? 'PREVIEW / DRY-RUN (no publica Historia)' : 'PUBLICACIÓN REAL DE HISTORIA EN IG'}`);
+
+  const [library, history, insights] = await Promise.all([
+    loadMediaLibrary(),
+    readJson(PATHS.history, { posts: [] }),
+    readJson(PATHS.insights, { sampleSize: 0 }),
+  ]);
+
+  const research = await researchNiche({ month: dateParts.month, insights });
+  // Para Historia elegimos siempre una foto real (POST) y un pilar de conversión directa
+  const brief = await createDailyBrief({
+    dateParts,
+    library,
+    history,
+    insights,
+    research,
+    forcedFormat: 'POST',
+    forcedPillar: 'URGENCIA_ESTACIONAL',
+    allowAi: true,
+  });
+
+  brief.format = 'STORY';
+  brief.storyBadge = `TURNOS ESTA SEMANA · ${(brief.zone || 'ZONA SUR').toUpperCase()}`;
+
+  await ensureCleanDir(PATHS.outputLatest);
+  const tempDir = path.join(PATHS.outputLatest, '_tmp');
+  await fs.mkdir(tempDir, { recursive: true });
+
+  const storyPath = await renderStoryImage({ brief, outputDir: PATHS.outputLatest, tempDir });
+  await fs.rm(tempDir, { recursive: true, force: true });
+  await writeJson(path.join(PATHS.outputLatest, 'story-strategy.json'), brief);
+  console.log(`      Historia generada en: ${storyPath}`);
+  console.log(`      Gancho: "${brief.headline}" · Foto: ${brief.assetsUsed[0]}`);
+
+  if (dryRun) {
+    console.log('      DRY-RUN activo: revisá output/latest/story.png.\n');
+    return;
+  }
+
+  const pub = await publishStoryToInstagram({ filePath: storyPath });
+  console.log(`      HISTORIA PUBLICADA! ig_media_id=${pub.igMediaId}\n`);
+}
+
 async function main() {
   const mode = getArg('mode', 'preview');
   if (mode === 'check') return runCheck();
   if (mode === 'plan') return runWeeklyPlan();
   if (mode === 'insights') return refreshInsights();
+  if (mode === 'story-preview') return runStory({ publishMode: false });
+  if (mode === 'story-publish') return runStory({ publishMode: true });
   if (mode === 'publish') return runDaily({ publishMode: true });
   return runDaily({ publishMode: false });
 }

@@ -273,6 +273,89 @@ export async function renderPostImages({ brief, outputDir, tempDir }) {
   return outputFiles;
 }
 
+// Genera una Historia vertical 9:16 (1080x1920) pensada para generar respuestas por DM y WhatsApp
+export async function renderStoryImage({ brief, outputDir, tempDir }) {
+  const STORY_W = 1080;
+  const STORY_H = 1920;
+  const accent = BRAND.brandColors.gold;
+  const asset = brief.assets[0];
+  const localPhotoPath = await resolveAssetToLocalFile(asset, tempDir);
+
+  const headlineLines = wrapText(brief.headline, 17, 4);
+  const subLines = wrapText(brief.subheadline, 34, 3);
+  const badge = (brief.storyBadge || `TURNOS ESTA SEMANA · ${(brief.zone || 'ZONA SUR').toUpperCase()}`).slice(0, 38);
+  const badgeW = Math.min(STORY_W - 140, Math.max(300, badge.length * 16 + 70));
+
+  const ctaBoxY = 1410;
+  const subY = ctaBoxY - 78 - (subLines.length - 1) * 46;
+  const titleY = subY - 66 - (headlineLines.length - 1) * 92;
+  const badgeY = titleY - 126;
+
+  const svg = `
+<svg width="${STORY_W}" height="${STORY_H}" viewBox="0 0 ${STORY_W} ${STORY_H}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="storyTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#061527" stop-opacity="0.72"/>
+      <stop offset="22%" stop-color="#061527" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="storyBot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#061527" stop-opacity="0.0"/>
+      <stop offset="35%" stop-color="#061527" stop-opacity="0.62"/>
+      <stop offset="68%" stop-color="#061527" stop-opacity="0.93"/>
+      <stop offset="100%" stop-color="#061527" stop-opacity="0.98"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="${STORY_W}" height="${STORY_H}" fill="url(#storyTop)"/>
+  <rect width="${STORY_W}" height="${STORY_H}" fill="url(#storyBot)"/>
+
+  <!-- Zona segura superior (debajo de barra de usuario de IG Stories) -->
+  <rect x="64" y="210" width="52" height="52" rx="14" fill="${accent}"/>
+  <text x="90" y="245" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="25" font-weight="900" fill="#061527" text-anchor="middle">${BRAND.shortName}</text>
+  <text x="132" y="245" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="28" font-weight="800" fill="#ffffff">${escapeXml(BRAND.name.toUpperCase())}</text>
+
+  <!-- Badge comercial -->
+  <rect x="64" y="${badgeY}" width="${badgeW}" height="52" rx="26" fill="${accent}"/>
+  <text x="${64 + badgeW / 2}" y="${badgeY + 34}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="22" font-weight="900" fill="#061527" text-anchor="middle">${escapeXml(badge.toUpperCase())}</text>
+
+  <!-- Titular grande -->
+  ${renderLinesSvg(headlineLines, {
+    x: 64,
+    yStart: titleY,
+    lineHeight: 92,
+    fontSize: 78,
+    fill: '#ffffff',
+    weight: 900,
+  })}
+
+  <!-- Bajada -->
+  ${renderLinesSvg(subLines, {
+    x: 64,
+    yStart: subY,
+    lineHeight: 46,
+    fontSize: 34,
+    fill: '#e2e8f0',
+    weight: 500,
+  })}
+
+  <!-- Caja CTA (arriba de la zona segura de "Enviar mensaje" de IG) -->
+  <rect x="64" y="${ctaBoxY}" width="${STORY_W - 128}" height="216" rx="30" fill="#0f294a" fill-opacity="0.94" stroke="${accent}" stroke-width="3"/>
+  <text x="${STORY_W / 2}" y="${ctaBoxY + 58}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="25" font-weight="800" fill="#bae6fd" text-anchor="middle">RESPONDÉ ESTA HISTORIA CON "${escapeXml((brief.ctaKeyword || 'INFO').toUpperCase())}"</text>
+  <rect x="130" y="${ctaBoxY + 82}" width="${STORY_W - 260}" height="74" rx="37" fill="${accent}"/>
+  <text x="${STORY_W / 2}" y="${ctaBoxY + 130}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="33" font-weight="900" fill="#061527" text-anchor="middle">WHATSAPP ${escapeXml(BRAND.whatsappDisplay)}</text>
+  <text x="${STORY_W / 2}" y="${ctaBoxY + 194}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="24" font-weight="600" fill="#cbd5e1" text-anchor="middle">Presupuesto sin cargo · piscinas-wilde.vercel.app</text>
+</svg>`.trim();
+
+  const outPath = path.join(outputDir, 'story.png');
+  await sharp(localPhotoPath)
+    .resize(STORY_W, STORY_H, { fit: 'cover', position: 'center' })
+    .composite([{ input: Buffer.from(svg), top: 0, left: 0 }])
+    .png({ quality: 92 })
+    .toFile(outPath);
+
+  return outPath;
+}
+
 // Genera un overlay PNG transparente 1080x1920 para superponer sobre Reels con FFmpeg
 export async function renderReelOverlayPng({ scene, accent, index, total, outPath }) {
   const svg = buildCoverOverlaySvg({

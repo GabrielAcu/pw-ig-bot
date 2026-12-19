@@ -1,0 +1,58 @@
+name: Historia diaria Instagram (Piscinas Wilde)
+
+on:
+  schedule:
+    # Todos los días a las 13:00 hora Argentina (ART = UTC-3 -> 16:00 UTC)
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Modo prueba (false = publica la Historia YA en @piscinaswilde)'
+        type: choice
+        options: ['false', 'true']
+        default: 'false'
+
+jobs:
+  run-story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Generar y publicar Historia 9:16
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (secrets.DRY_RUN || 'false') }}
+          TIMEZONE: America/Argentina/Buenos_Aires
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_GRAPH_VERSION: ${{ secrets.META_GRAPH_VERSION || 'v23.0' }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          CLOUDINARY_UPLOAD_FOLDER: pw-ig-bot
+        run: |
+          if [ "$DRY_RUN" = "false" ]; then
+            npm run story:publish
+          else
+            npm run story:preview
+          fi
+
+      - name: Guardar preview de la Historia como artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pw-ig-story-${{ github.run_id }}
+          path: output/latest/
+          retention-days: 7
