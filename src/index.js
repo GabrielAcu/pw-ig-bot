@@ -104,9 +104,21 @@ async function runDaily({ publishMode }) {
 
   const [library, history, insights] = await Promise.all([
     loadMediaLibrary(),
-    readJson(PATHS.history, { posts: [] }),
+    readJson(PATHS.history, { posts: [], stories: [] }),
     readJson(PATHS.insights, { sampleSize: 0 }),
   ]);
+
+  if (!dryRun && process.env.ALLOW_DUPLICATE_DAY !== 'true') {
+    const alreadyPublishedToday = (history.posts || []).find(
+      (p) => p.date === dateParts.isoDate && Boolean(p.igMediaId)
+    );
+    if (alreadyPublishedToday) {
+      console.log(
+        `[skip] Ya se publicó hoy (${dateParts.isoDate}, ig_media_id=${alreadyPublishedToday.igMediaId}). Saliendo sin duplicar.\n`
+      );
+      return;
+    }
+  }
 
   console.log(`[1/4] Investigando nicho y estación (${dateParts.isoDate})...`);
   const research = await researchNiche({ month: dateParts.month, insights });
@@ -192,9 +204,21 @@ async function runStory({ publishMode }) {
 
   const [library, history, insights] = await Promise.all([
     loadMediaLibrary(),
-    readJson(PATHS.history, { posts: [] }),
+    readJson(PATHS.history, { posts: [], stories: [] }),
     readJson(PATHS.insights, { sampleSize: 0 }),
   ]);
+
+  if (!dryRun && process.env.ALLOW_DUPLICATE_DAY !== 'true') {
+    const alreadyPublishedToday = (history.stories || []).find(
+      (s) => s.date === dateParts.isoDate && Boolean(s.igMediaId)
+    );
+    if (alreadyPublishedToday) {
+      console.log(
+        `[skip] Ya se publicó una Historia hoy (${dateParts.isoDate}, ig_media_id=${alreadyPublishedToday.igMediaId}). Saliendo sin duplicar.\n`
+      );
+      return;
+    }
+  }
 
   const research = await researchNiche({ month: dateParts.month, insights });
   // Para Historia elegimos siempre una foto real (POST) y un pilar de conversión directa
@@ -228,7 +252,18 @@ async function runStory({ publishMode }) {
   }
 
   const pub = await publishStoryToInstagram({ filePath: storyPath });
-  console.log(`      HISTORIA PUBLICADA! ig_media_id=${pub.igMediaId}\n`);
+  console.log(`      HISTORIA PUBLICADA! ig_media_id=${pub.igMediaId}`);
+
+  history.stories ||= [];
+  history.stories.push({
+    date: dateParts.isoDate,
+    headline: brief.headline,
+    asset: brief.assetsUsed[0] || null,
+    igMediaId: pub.igMediaId,
+    publishedAt: pub.publishedAt,
+  });
+  await writeJson(PATHS.history, history);
+  console.log('      Historial de Historias actualizado en data/history.json\n');
 }
 
 async function main() {

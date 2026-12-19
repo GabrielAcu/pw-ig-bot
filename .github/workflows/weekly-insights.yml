@@ -2,8 +2,8 @@ name: Actualizar métricas de ventas (Insights IG)
 
 on:
   schedule:
-    # Todos los lunes a las 09:00 ART (12:00 UTC)
-    - cron: '0 12 * * 1'
+    # Todos los lunes a las 09:11 ART (12:11 UTC) — fuera del minuto :00
+    - cron: '11 12 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -32,5 +32,6 @@ jobs:
             git config user.email "bot@piscinaswilde.local"
             git add data/history.json data/insights.json
             git commit -m "chore(bot): actualizar métricas e insights de ventas"
+            git pull --rebase origin main
             git push
           fi

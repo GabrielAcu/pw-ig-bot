@@ -2,8 +2,10 @@ name: Historia diaria Instagram (Piscinas Wilde)
 
 on:
   schedule:
-    # Todos los días a las 13:00 hora Argentina (ART = UTC-3 -> 16:00 UTC)
-    - cron: '0 16 * * *'
+    # 13:13 ART todos los días (16:13 UTC) — fuera del minuto :00 para evitar descartes de GitHub Actions
+    - cron: '13 16 * * *'
+    # Respaldo automático 13:47 ART (16:47 UTC): si ya publicó a las 13:13, sale sin duplicar
+    - cron: '47 16 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -11,6 +13,9 @@ on:
         type: choice
         options: ['false', 'true']
         default: 'false'
+
+permissions:
+  contents: write
 
 jobs:
   run-story:
@@ -31,10 +36,11 @@ jobs:
 
       - name: Generar y publicar Historia 9:16
         env:
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (secrets.DRY_RUN || 'false') }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          ALLOW_DUPLICATE_DAY: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
           TIMEZONE: America/Argentina/Buenos_Aires
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           META_GRAPH_VERSION: ${{ secrets.META_GRAPH_VERSION || 'v23.0' }}
@@ -56,3 +62,14 @@ jobs:
           name: pw-ig-story-${{ github.run_id }}
           path: output/latest/
           retention-days: 7
+
+      - name: Guardar historial de Historias en GitHub
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "pw-ig-bot"
+            git config user.email "bot@piscinaswilde.local"
+            git add data/history.json
+            git commit -m "chore(bot): registrar Historia publicada en historial"
+            git pull --rebase origin main
+            git push
+          fi

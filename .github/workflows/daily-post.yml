@@ -2,10 +2,10 @@ name: Publicación diaria Instagram (Piscinas Wilde)
 
 on:
   schedule:
-    # 19:00 hora Argentina todos los días (ART = UTC-3 -> 22:00 UTC)
-    - cron: '0 22 * * *'
-    # Prueba automática sin tocar ningún botón: hoy 18/12 a las 23:00 ART (= 02:00 UTC del 19/12)
-    - cron: '0 2 19 12 *'
+    # 19:17 ART todos los días (22:17 UTC) — fuera del minuto :00 para evitar descartes de GitHub Actions
+    - cron: '17 22 * * *'
+    # Respaldo automático 19:52 ART (22:52 UTC): si ya publicó a las 19:17, sale sin duplicar
+    - cron: '52 22 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -49,10 +49,11 @@ jobs:
 
       - name: Ejecutar robot de marketing
         env:
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (secrets.DRY_RUN || 'false') }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          ALLOW_DUPLICATE_DAY: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
           TIMEZONE: America/Argentina/Buenos_Aires
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           META_GRAPH_VERSION: ${{ secrets.META_GRAPH_VERSION || 'v23.0' }}
@@ -86,5 +87,6 @@ jobs:
             git config user.email "bot@piscinaswilde.local"
             git add data/history.json data/insights.json
             git commit -m "chore(bot): registrar publicación en historial"
+            git pull --rebase origin main
             git push
           fi
