@@ -2,8 +2,10 @@ name: Publicación diaria Instagram (Piscinas Wilde)
 
 on:
   schedule:
-    # 19:00 hora Argentina (ART = UTC-3 -> 22:00 UTC), horario pico de decisión familiar
+    # 19:00 hora Argentina todos los días (ART = UTC-3 -> 22:00 UTC)
     - cron: '0 22 * * *'
+    # Disparo especial de prueba real hoy 18/12 a las 21:30 ART (= 00:30 UTC del 19/12)
+    - cron: '30 0 19 12 *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -47,7 +49,7 @@ jobs:
 
       - name: Ejecutar robot de marketing
         env:
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (secrets.DRY_RUN || 'true') }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || (secrets.DRY_RUN || 'false') }}
           TIMEZONE: America/Argentina/Buenos_Aires
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
