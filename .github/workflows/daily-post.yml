@@ -4,6 +4,8 @@ on:
   schedule:
     # 19:00 hora Argentina todos los días (ART = UTC-3 -> 22:00 UTC)
     - cron: '0 22 * * *'
+    # Prueba automática sin tocar ningún botón: hoy 18/12 a las 23:00 ART (= 02:00 UTC del 19/12)
+    - cron: '0 2 19 12 *'
   workflow_dispatch:
     inputs:
       dry_run:
