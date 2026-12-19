@@ -20,12 +20,12 @@ export const BRAND = {
   secondarySlogan: 'Tu lugar de verano, todo el año.',
   baseLocation: 'Wilde, Buenos Aires',
   coverageAreas: [
-    'Wilde',
-    'Avellaneda',
-    'Quilmes',
-    'Lanús',
-    'Berazategui',
+    'Todo Buenos Aires y AMBA',
     'Zona Sur',
+    'Zona Oeste',
+    'Zona Norte',
+    'CABA',
+    'Wilde',
   ],
   brandColors: {
     navy: '#061527',
@@ -42,7 +42,7 @@ export const BRAND = {
     'NUNCA prometas plazos irreales ni garantías que no existan.',
     'Usá voseo argentino natural (vos, tu patio, escribinos, consultanos, presupuestá).',
     'Hablá como un constructor/técnico que sabe del oficio: directo, claro y confiable, sin humo ni exceso de emojis.',
-    'Mencioná zonas reales de Zona Sur (Wilde, Avellaneda, Quilmes, Lanús, Berazategui).',
+    'Nuestra base está en Wilde, pero vamos a CUALQUIER punto de Buenos Aires y AMBA donde nos llamen (Zona Sur, Zona Oeste, Zona Norte y CABA). No nos encierres solo en 5 barrios.',
     'El presupuesto es sin cargo — usalo como barrera cero para que escriban.',
   ],
 };
