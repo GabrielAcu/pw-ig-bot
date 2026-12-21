@@ -31,6 +31,22 @@
       "igMediaId": "18100214459160387",
       "permalink": "https://www.instagram.com/reel/DhJWlW2BMwL/",
       "publishedAt": "2026-12-19T22:01:47.046Z"
+    },
+    {
+      "date": "2026-12-20",
+      "campaignCode": "PW-261220-CIE-PERD",
+      "pillar": "CIERRE",
+      "format": "REEL",
+      "serviceId": "filtraciones",
+      "headline": "¿Cargás la pileta cada dos días y sigue bajando?",
+      "ctaKeyword": "PERDIDA",
+      "assetsUsed": [
+        "reel-antes-pileta-verde.mp4"
+      ],
+      "sourceEngine": "gemini-ai",
+      "igMediaId": "18016055582770766",
+      "permalink": "https://www.instagram.com/reel/DhMQ41xBB0-/",
+      "publishedAt": "2026-12-21T01:09:43.948Z"
     }
   ],
   "stories": [
