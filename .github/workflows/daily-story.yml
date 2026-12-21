@@ -1,11 +1,7 @@
 name: Historia diaria Instagram (Piscinas Wilde)
 
 on:
-  schedule:
-    # 13:13 ART todos los días (16:13 UTC) — fuera del minuto :00 para evitar descartes de GitHub Actions
-    - cron: '13 16 * * *'
-    # Respaldo automático 13:47 ART (16:47 UTC): si ya publicó a las 13:13, sale sin duplicar
-    - cron: '47 16 * * *'
+  # Disparado puntualmente por cron-job.org (sin schedule duplicado en GitHub)
   workflow_dispatch:
     inputs:
       dry_run:

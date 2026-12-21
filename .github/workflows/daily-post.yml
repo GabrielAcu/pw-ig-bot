@@ -1,11 +1,7 @@
 name: Publicación diaria Instagram (Piscinas Wilde)
 
 on:
-  schedule:
-    # 19:17 ART todos los días (22:17 UTC) — fuera del minuto :00 para evitar descartes de GitHub Actions
-    - cron: '17 22 * * *'
-    # Respaldo automático 19:52 ART (22:52 UTC): si ya publicó a las 19:17, sale sin duplicar
-    - cron: '52 22 * * *'
+  # Disparado puntualmente por cron-job.org (sin schedule duplicado en GitHub)
   workflow_dispatch:
     inputs:
       dry_run:
