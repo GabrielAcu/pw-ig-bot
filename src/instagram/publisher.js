@@ -12,8 +12,8 @@ function getGraphBase() {
   return `https://graph.facebook.com/${version}`;
 }
 
-async function graphPost(endpoint, params) {
-  const token = process.env.META_ACCESS_TOKEN?.trim();
+async function graphPost(endpoint, params, tokenOverride = null) {
+  const token = tokenOverride || process.env.META_ACCESS_TOKEN?.trim();
   const body = new URLSearchParams({ ...params, access_token: token });
   const res = await fetch(`${getGraphBase()}/${endpoint}`, {
     method: 'POST',
@@ -27,8 +27,8 @@ async function graphPost(endpoint, params) {
   return data;
 }
 
-async function graphGet(endpoint, params = {}) {
-  const token = process.env.META_ACCESS_TOKEN?.trim();
+async function graphGet(endpoint, params = {}, tokenOverride = null) {
+  const token = tokenOverride || process.env.META_ACCESS_TOKEN?.trim();
   const qs = new URLSearchParams({ ...params, access_token: token }).toString();
   const res = await fetch(`${getGraphBase()}/${endpoint}?${qs}`);
   const data = await res.json();
@@ -36,6 +36,22 @@ async function graphGet(endpoint, params = {}) {
     throw new Error(`Meta Graph API GET (${endpoint}): ${data?.error?.message || res.status}`);
   }
   return data;
+}
+
+async function getFacebookPageToken(fbPageId) {
+  try {
+    const accounts = await graphGet('me/accounts', { fields: 'id,name,access_token' });
+    const list = accounts.data || [];
+    if (fbPageId) {
+      const exact = list.find((p) => String(p.id) === String(fbPageId));
+      if (exact) return { id: String(exact.id), token: exact.access_token };
+    }
+    const byName = list.find((p) => /piscinas?\s*wilde/i.test(String(p.name || '')));
+    if (byName) return { id: String(byName.id), token: byName.access_token };
+    return null;
+  } catch {
+    return null;
+  }
 }
 
 async function waitForContainerReady(creationId, { maxAttempts = 30, intervalMs = 4000 } = {}) {
@@ -61,6 +77,8 @@ export async function publishToInstagram({ brief, files }) {
 
   const igUserId = process.env.IG_USER_ID.trim();
   let creationId;
+  let fbMediaUrl = null;
+  let fbIsVideo = false;
 
   if (brief.format === 'REEL') {
     const videoFile = files.find((f) => f.endsWith('.mp4'));
@@ -68,6 +86,8 @@ export async function publishToInstagram({ brief, files }) {
 
     console.log('[publish] Subiendo Reel a Cloudinary...');
     const uploaded = await uploadFileToCloudinary(videoFile, 'video');
+    fbMediaUrl = uploaded.url;
+    fbIsVideo = true;
 
     console.log('[publish] Creando contenedor REELS en Instagram...');
     const container = await graphPost(`${igUserId}/media`, {
@@ -106,6 +126,8 @@ export async function publishToInstagram({ brief, files }) {
     const imgPath = files[0];
     console.log('[publish] Subiendo placa a Cloudinary...');
     const uploaded = await uploadFileToCloudinary(imgPath, 'image');
+    fbMediaUrl = uploaded.url;
+    fbIsVideo = false;
 
     console.log('[publish] Creando contenedor de imagen en Instagram...');
     const container = await graphPost(`${igUserId}/media`, {
@@ -130,8 +152,26 @@ export async function publishToInstagram({ brief, files }) {
     // No es crítico si falla
   }
 
+  // Publicación automática espejo en la Página de Facebook de Piscinas Wilde
+  let fbPostId = null;
+  if (process.env.PUBLISH_TO_FACEBOOK !== 'false' && fbMediaUrl) {
+    try {
+      const page = await getFacebookPageToken(process.env.FB_PAGE_ID?.trim());
+      if (page?.token) {
+        console.log(`[publish] Publicando también en Página de Facebook (${page.id})...`);
+        const fbRes = fbIsVideo
+          ? await graphPost(`${page.id}/videos`, { file_url: fbMediaUrl, description: brief.caption }, page.token)
+          : await graphPost(`${page.id}/photos`, { url: fbMediaUrl, caption: brief.caption }, page.token);
+        fbPostId = fbRes.id || null;
+      }
+    } catch (err) {
+      console.warn(`[publish] Aviso Facebook (Instagram sí publicó OK): ${err.message}`);
+    }
+  }
+
   return {
     igMediaId: published.id,
+    fbPostId,
     permalink,
     publishedAt: new Date().toISOString(),
   };
