@@ -75,6 +75,7 @@ export async function publishToInstagram({ brief, files }) {
       video_url: uploaded.url,
       caption: brief.caption,
       share_to_feed: 'true',
+      thumb_offset: '1500',
     });
 
     console.log('[publish] Esperando procesamiento de video en Meta...');

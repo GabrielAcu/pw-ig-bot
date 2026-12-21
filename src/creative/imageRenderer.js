@@ -67,14 +67,14 @@ function buildCoverOverlaySvg({ badge, headline, subheadline, accent, slideIndex
 <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="topGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#061527" stop-opacity="0.82"/>
-      <stop offset="30%" stop-color="#061527" stop-opacity="0.0"/>
+      <stop offset="0%" stop-color="#061527" stop-opacity="0.52"/>
+      <stop offset="18%" stop-color="#061527" stop-opacity="0.0"/>
     </linearGradient>
     <linearGradient id="botGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#061527" stop-opacity="0.0"/>
-      <stop offset="38%" stop-color="#061527" stop-opacity="0.72"/>
-      <stop offset="72%" stop-color="#061527" stop-opacity="0.94"/>
-      <stop offset="100%" stop-color="#061527" stop-opacity="0.98"/>
+      <stop offset="56%" stop-color="#061527" stop-opacity="0.0"/>
+      <stop offset="74%" stop-color="#061527" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#061527" stop-opacity="0.92"/>
     </linearGradient>
   </defs>
 

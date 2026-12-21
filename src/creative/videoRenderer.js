@@ -106,9 +106,10 @@ export async function renderReelVideo({ brief, outputDir, tempDir }) {
     const localPhoto = await resolveAssetToLocalFile(asset, tempDir);
     const baseImg = path.join(tempDir, `scene-base-${i}.png`);
 
-    // Pre-escalamos ligeramente más grande para que el zoompan se vea ultra nítido
+    // Pre-escalamos ligeramente más grande y realzamos brillo para que la pileta luzca luminosa
     await sharp(localPhoto)
       .resize(1240, 2200, { fit: 'cover', position: 'center' })
+      .modulate({ brightness: 1.08, saturation: 1.06 })
       .png()
       .toFile(baseImg);
 
