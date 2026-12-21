@@ -65,6 +65,22 @@
         "total_interactions": 2
       },
       "salesScore": 3.79
+    },
+    {
+      "date": "2026-12-21",
+      "campaignCode": "PW-261221-DOL-FILT",
+      "pillar": "DOLOR",
+      "format": "REEL",
+      "serviceId": "sala_maquinas",
+      "headline": "¿Le tirás cloro y sigue verde?",
+      "ctaKeyword": "FILTRO",
+      "assetsUsed": [
+        "reel-hidrolavado-limpieza-fondo.mp4"
+      ],
+      "sourceEngine": "local-playbook",
+      "igMediaId": "18162201016525072",
+      "permalink": "https://www.instagram.com/reel/DhOgJe_Piqa/",
+      "publishedAt": "2026-12-21T22:01:39.624Z"
     }
   ],
   "stories": [
