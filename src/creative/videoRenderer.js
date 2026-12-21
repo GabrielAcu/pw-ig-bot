@@ -70,7 +70,7 @@ export async function renderReelVideo({ brief, outputDir, tempDir }) {
     const inputs = ['-y', '-i', localVideo];
     overlays.forEach((ov) => inputs.push('-i', ov));
 
-    let filter = `[0:v]scale=${REEL_W}:${REEL_H}:force_original_aspect_ratio=increase,crop=${REEL_W}:${REEL_H},setsar=1,fps=30[base]`;
+    let filter = `[0:v]scale=${REEL_W}:${REEL_H}:force_original_aspect_ratio=increase,crop=${REEL_W}:${REEL_H},eq=brightness=0.06:contrast=1.06:saturation=1.18,setsar=1,fps=30[base]`;
     let lastLabel = 'base';
     let t = 0;
     scenes.forEach((scene, i) => {
@@ -109,7 +109,7 @@ export async function renderReelVideo({ brief, outputDir, tempDir }) {
     // Pre-escalamos ligeramente más grande y realzamos brillo para que la pileta luzca luminosa
     await sharp(localPhoto)
       .resize(1240, 2200, { fit: 'cover', position: 'center' })
-      .modulate({ brightness: 1.08, saturation: 1.06 })
+      .modulate({ brightness: 1.2, saturation: 1.22 })
       .png()
       .toFile(baseImg);
 

@@ -67,14 +67,14 @@ function buildCoverOverlaySvg({ badge, headline, subheadline, accent, slideIndex
 <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="topGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#061527" stop-opacity="0.52"/>
-      <stop offset="18%" stop-color="#061527" stop-opacity="0.0"/>
+      <stop offset="0%" stop-color="#072a4a" stop-opacity="0.34"/>
+      <stop offset="12%" stop-color="#072a4a" stop-opacity="0.0"/>
     </linearGradient>
     <linearGradient id="botGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#061527" stop-opacity="0.0"/>
-      <stop offset="56%" stop-color="#061527" stop-opacity="0.0"/>
-      <stop offset="74%" stop-color="#061527" stop-opacity="0.62"/>
-      <stop offset="100%" stop-color="#061527" stop-opacity="0.92"/>
+      <stop offset="0%" stop-color="#072a4a" stop-opacity="0.0"/>
+      <stop offset="62%" stop-color="#072a4a" stop-opacity="0.0"/>
+      <stop offset="78%" stop-color="#072a4a" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#072a4a" stop-opacity="0.86"/>
     </linearGradient>
   </defs>
 
@@ -263,6 +263,7 @@ export async function renderPostImages({ brief, outputDir, tempDir }) {
 
     await sharp(localPhotoPath)
       .resize(POST_W, POST_H, { fit: 'cover', position: 'center' })
+      .modulate({ brightness: 1.12, saturation: 1.18 })
       .composite([{ input: Buffer.from(svg), top: 0, left: 0 }])
       .png({ quality: 92 })
       .toFile(outPath);
@@ -295,14 +296,14 @@ export async function renderStoryImage({ brief, outputDir, tempDir }) {
 <svg width="${STORY_W}" height="${STORY_H}" viewBox="0 0 ${STORY_W} ${STORY_H}" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="storyTop" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#061527" stop-opacity="0.72"/>
-      <stop offset="22%" stop-color="#061527" stop-opacity="0.0"/>
+      <stop offset="0%" stop-color="#07223d" stop-opacity="0.45"/>
+      <stop offset="15%" stop-color="#07223d" stop-opacity="0.0"/>
     </linearGradient>
     <linearGradient id="storyBot" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#061527" stop-opacity="0.0"/>
-      <stop offset="35%" stop-color="#061527" stop-opacity="0.62"/>
-      <stop offset="68%" stop-color="#061527" stop-opacity="0.93"/>
-      <stop offset="100%" stop-color="#061527" stop-opacity="0.98"/>
+      <stop offset="0%" stop-color="#07223d" stop-opacity="0.0"/>
+      <stop offset="52%" stop-color="#07223d" stop-opacity="0.0"/>
+      <stop offset="70%" stop-color="#07223d" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#07223d" stop-opacity="0.92"/>
     </linearGradient>
   </defs>
 
@@ -349,6 +350,7 @@ export async function renderStoryImage({ brief, outputDir, tempDir }) {
   const outPath = path.join(outputDir, 'story.png');
   await sharp(localPhotoPath)
     .resize(STORY_W, STORY_H, { fit: 'cover', position: 'center' })
+    .modulate({ brightness: 1.2, saturation: 1.22 })
     .composite([{ input: Buffer.from(svg), top: 0, left: 0 }])
     .png({ quality: 92 })
     .toFile(outPath);
