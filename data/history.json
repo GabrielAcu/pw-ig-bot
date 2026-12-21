@@ -30,7 +30,16 @@
       "sourceEngine": "gemini-ai",
       "igMediaId": "18100214459160387",
       "permalink": "https://www.instagram.com/reel/DhJWlW2BMwL/",
-      "publishedAt": "2026-12-19T22:01:47.046Z"
+      "publishedAt": "2026-12-19T22:01:47.046Z",
+      "metrics": {
+        "reach": 172,
+        "saved": 0,
+        "shares": 0,
+        "comments": 0,
+        "likes": 0,
+        "total_interactions": 0
+      },
+      "salesScore": 0
     },
     {
       "date": "2026-12-20",
@@ -46,7 +55,16 @@
       "sourceEngine": "gemini-ai",
       "igMediaId": "18016055582770766",
       "permalink": "https://www.instagram.com/reel/DhMQ41xBB0-/",
-      "publishedAt": "2026-12-21T01:09:43.948Z"
+      "publishedAt": "2026-12-21T01:09:43.948Z",
+      "metrics": {
+        "reach": 1228,
+        "saved": 1,
+        "shares": 0,
+        "comments": 0,
+        "likes": 1,
+        "total_interactions": 2
+      },
+      "salesScore": 3.79
     }
   ],
   "stories": [

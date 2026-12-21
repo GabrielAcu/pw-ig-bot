@@ -1,9 +1,58 @@
 {
-  "updatedAt": null,
-  "sampleSize": 0,
-  "pillarScores": {},
-  "formatScores": {},
-  "serviceScores": {},
-  "topPosts": [],
-  "learnings": []
+  "updatedAt": "2026-12-21T21:02:18.038Z",
+  "sampleSize": 2,
+  "pillarScores": {
+    "DESEO": 0,
+    "CIERRE": 3.79
+  },
+  "formatScores": {
+    "REEL": 1.9
+  },
+  "serviceScores": {
+    "remodelacion": 0,
+    "filtraciones": 3.79
+  },
+  "topPosts": [
+    {
+      "date": "2026-12-20",
+      "campaignCode": "PW-261220-CIE-PERD",
+      "pillar": "CIERRE",
+      "format": "REEL",
+      "serviceId": "filtraciones",
+      "headline": "¿Cargás la pileta cada dos días y sigue bajando?",
+      "permalink": "https://www.instagram.com/reel/DhMQ41xBB0-/",
+      "metrics": {
+        "reach": 1228,
+        "saved": 1,
+        "shares": 0,
+        "comments": 0,
+        "likes": 1,
+        "total_interactions": 2
+      },
+      "salesScore": 3.79
+    },
+    {
+      "date": "2026-12-19",
+      "campaignCode": "PW-261219-DES-REFO",
+      "pillar": "DESEO",
+      "format": "REEL",
+      "serviceId": "remodelacion",
+      "headline": "Tu pileta pierde agua y el verano ya empezó",
+      "permalink": "https://www.instagram.com/reel/DhJWlW2BMwL/",
+      "metrics": {
+        "reach": 172,
+        "saved": 0,
+        "shares": 0,
+        "comments": 0,
+        "likes": 0,
+        "total_interactions": 0
+      },
+      "salesScore": 0
+    }
+  ],
+  "learnings": [
+    "El pilar que más intención genera es CIERRE (score 3.79).",
+    "El formato con mejor respuesta comercial es REEL (score 1.9).",
+    "El servicio que más mueve consultas es filtraciones (score 3.79)."
+  ]
 }
