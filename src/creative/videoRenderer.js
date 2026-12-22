@@ -48,7 +48,7 @@ export async function renderReelVideo({ brief, outputDir, tempDir }) {
     ? brief.reelScenes
     : [
         { durationSec: 3.5, badge: 'PISCINAS WILDE', headline: brief.headline, subheadline: brief.subheadline },
-        { durationSec: 3.5, badge: 'PRESUPUESTO SIN CARGO', headline: `Comentá "${brief.ctaKeyword}"`, subheadline: `WhatsApp ${BRAND.whatsappDisplay}` },
+        { durationSec: 3.5, badge: 'PEDÍ TU PRESUPUESTO', headline: `Comentá "${brief.ctaKeyword}"`, subheadline: `WhatsApp ${BRAND.whatsappDisplay}` },
       ];
 
   const outMp4 = path.join(outputDir, 'reel.mp4');

@@ -69,10 +69,10 @@ export const PILLARS = {
   CIERRE: {
     key: 'CIERRE',
     label: 'Cierre Directo',
-    framework: 'Oferta sin fricción (Presupuesto sin cargo)',
+    framework: 'Oferta clara (Presupuesto por WhatsApp + visita según distancia)',
     goal: 'Empujar mensajes directos y WhatsApps concretos con medidas o fotos del patio.',
     defaultFormat: 'POST',
-    badge: 'PRESUPUESTO SIN CARGO',
+    badge: 'PEDÍ TU PRESUPUESTO',
     accent: '#f59e0b',
     kpiFocus: 'comments',
   },
@@ -86,7 +86,7 @@ export const WEEKLY_FUNNEL = {
   4: 'OBJECION',            // Jueves: comparativa / derriba miedos antes de invertir
   5: 'URGENCIA_ESTACIONAL', // Viernes: empuja consulta pre-finde / agenda
   6: 'DESEO',               // Sábado: aspiracional (luces, patio, disfrute)
-  0: 'CIERRE',              // Domingo: cierre directo con presupuesto sin cargo
+  0: 'CIERRE',              // Domingo: cierre directo por WhatsApp
 };
 
 // Reglas de hashtags (estrategia actual IG para negocio local: 10-12 hashtags quirúrgicos,

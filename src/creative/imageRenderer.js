@@ -344,7 +344,7 @@ export async function renderStoryImage({ brief, outputDir, tempDir }) {
   <text x="${STORY_W / 2}" y="${ctaBoxY + 58}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="25" font-weight="800" fill="#bae6fd" text-anchor="middle">RESPONDÉ ESTA HISTORIA CON "${escapeXml((brief.ctaKeyword || 'INFO').toUpperCase())}"</text>
   <rect x="130" y="${ctaBoxY + 82}" width="${STORY_W - 260}" height="74" rx="37" fill="${accent}"/>
   <text x="${STORY_W / 2}" y="${ctaBoxY + 130}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="33" font-weight="900" fill="#061527" text-anchor="middle">WHATSAPP ${escapeXml(BRAND.whatsappDisplay)}</text>
-  <text x="${STORY_W / 2}" y="${ctaBoxY + 194}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="24" font-weight="600" fill="#cbd5e1" text-anchor="middle">Presupuesto sin cargo · piscinas-wilde.vercel.app</text>
+  <text x="${STORY_W / 2}" y="${ctaBoxY + 194}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="24" font-weight="600" fill="#cbd5e1" text-anchor="middle">Consultas por WhatsApp · piscinas-wilde.vercel.app</text>
 </svg>`.trim();
 
   const outPath = path.join(outputDir, 'story.png');

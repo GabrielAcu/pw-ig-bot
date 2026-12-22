@@ -129,13 +129,13 @@ function buildLocalCreative({ pillar, service, format, assets, research, campaig
     },
     CIERRE: {
       headline: '¿Querés saber cuánto sale en tu patio?',
-      subheadline: 'Presupuesto sin cargo en Zona Sur.',
+      subheadline: 'Presupuesto orientativo sin cargo por WhatsApp.',
     },
   };
 
   const heroCopy = hookByPillar[pillar.key] || hookByPillar.CIERRE;
   const keyword = service.keyword;
-  const waMessage = `Hola Piscinas Wilde! Vi su publicación (${campaignCode}) sobre ${service.shortName} en IG y quiero pedir presupuesto sin cargo.`;
+  const waMessage = `Hola Piscinas Wilde! Vi su publicación (${campaignCode}) sobre ${service.shortName} en IG y quiero pedir presupuesto.`;
 
   const captionLines = [
     `${heroCopy.headline}`,
@@ -155,7 +155,7 @@ function buildLocalCreative({ pillar, service, format, assets, research, campaig
     '',
     `Comentá "${keyword}" y te escribimos por privado, o mandanos directo por WhatsApp al ${BRAND.whatsappDisplay} con las medidas o una foto de tu patio.`,
     '',
-    `Presupuesto 100% sin cargo · Wilde, Avellaneda, Quilmes, Lanús y Berazategui.`,
+    `Presupuesto orientativo sin cargo por WhatsApp · Visitas técnicas según distancia (100% descontable si se realiza el trabajo).`,
     `Ref: ${campaignCode}`,
   ];
 
@@ -199,7 +199,7 @@ function buildLocalCreative({ pillar, service, format, assets, research, campaig
         },
         {
           kind: 'cta',
-          badge: 'PRESUPUESTO SIN CARGO',
+          badge: 'PEDÍ TU PRESUPUESTO',
           headline: `¿Lo vemos para tu casa en ${zone}?`,
           subheadline: `Comentá "${keyword}" o escribinos con una foto/medidas de tu patio y te asesoramos sin compromiso.`,
           ctaLabel: `WHATSAPP ${BRAND.whatsappDisplay}`,
@@ -238,7 +238,7 @@ function buildLocalCreative({ pillar, service, format, assets, research, campaig
     },
     {
       durationSec: 3.5,
-      badge: 'PRESUPUESTO SIN CARGO',
+      badge: 'PEDÍ TU PRESUPUESTO',
       headline: `Comentá "${keyword}"`,
       subheadline: `O WhatsApp ${BRAND.whatsappDisplay}`,
     },
@@ -315,13 +315,13 @@ Devolvé ÚNICAMENTE JSON válido con esta estructura exacta:
     { "kind": "cover", "badge": "TEXTO CORTO", "headline": "...", "subheadline": "...", "bullets": [] },
     { "kind": "value", "badge": "TEXTO CORTO", "headline": "...", "subheadline": "...", "bullets": ["...", "...", "..."] },
     { "kind": "value", "badge": "TEXTO CORTO", "headline": "...", "subheadline": "...", "bullets": ["...", "...", "..."] },
-    { "kind": "cta", "badge": "PRESUPUESTO SIN CARGO", "headline": "...", "subheadline": "...", "ctaLabel": "WHATSAPP ${BRAND.whatsappDisplay}", "keyword": "${service.keyword}" }
+    { "kind": "cta", "badge": "PEDÍ TU PRESUPUESTO", "headline": "...", "subheadline": "...", "ctaLabel": "WHATSAPP ${BRAND.whatsappDisplay}", "keyword": "${service.keyword}" }
   ],
   "reelScenes": [
     { "durationSec": 3.0, "badge": "...", "headline": "...", "subheadline": "..." },
     { "durationSec": 3.5, "badge": "...", "headline": "...", "subheadline": "..." },
     { "durationSec": 3.5, "badge": "...", "headline": "...", "subheadline": "..." },
-    { "durationSec": 3.5, "badge": "PRESUPUESTO SIN CARGO", "headline": "...", "subheadline": "..." }
+    { "durationSec": 3.5, "badge": "PEDÍ TU PRESUPUESTO", "headline": "...", "subheadline": "..." }
   ],
   "marketingRationale": "2-3 oraciones explicando por qué esta pieza vende hoy"
 }`.trim();
@@ -333,7 +333,7 @@ Devolvé ÚNICAMENTE JSON válido con esta estructura exacta:
     ? [...new Set([...ai.hashtags.map((h) => (h.startsWith('#') ? h : `#${h}`)), ...buildHashtags(service.id, ai.zone || primary?.location)])].slice(0, 12)
     : buildHashtags(service.id, ai.zone || primary?.location);
 
-  const waMessage = `Hola Piscinas Wilde! Vi su publicación (${campaignCode}) sobre ${service.shortName} en IG y quiero pedir presupuesto sin cargo.`;
+  const waMessage = `Hola Piscinas Wilde! Vi su publicación (${campaignCode}) sobre ${service.shortName} en IG y quiero pedir presupuesto.`;
 
   return {
     sourceEngine: 'gemini-ai',
@@ -352,7 +352,7 @@ Devolvé ÚNICAMENTE JSON válido con esta estructura exacta:
       : [
           { durationSec: 3, badge: pillar.badge, headline: ai.headline, subheadline: ai.subheadline || '' },
           { durationSec: 4, badge: 'OBRA REAL', headline: service.proof[0], subheadline: service.proof[1] },
-          { durationSec: 3.5, badge: 'PRESUPUESTO SIN CARGO', headline: `Comentá "${service.keyword}"`, subheadline: `WhatsApp ${BRAND.whatsappDisplay}` },
+          { durationSec: 3.5, badge: 'PEDÍ TU PRESUPUESTO', headline: `Comentá "${service.keyword}"`, subheadline: `WhatsApp ${BRAND.whatsappDisplay}` },
         ],
     marketingRationale: ai.marketingRationale || `Generado con IA bajo pilar ${pillar.key} (${pillar.framework}).`,
   };

@@ -43,7 +43,7 @@ export const BRAND = {
     'Usá voseo argentino natural (vos, tu patio, escribinos, consultanos, presupuestá).',
     'Hablá como un constructor/técnico que sabe del oficio: directo, claro y confiable, sin humo ni exceso de emojis.',
     'Nuestra base está en Wilde, pero vamos a CUALQUIER punto de Buenos Aires y AMBA donde nos llamen (Zona Sur, Zona Oeste, Zona Norte y CABA). No nos encierres solo en 5 barrios.',
-    'El presupuesto es sin cargo — usalo como barrera cero para que escriban.',
+    'NUNCA prometas "visita sin cargo en todos lados": el presupuesto orientativo por WhatsApp sí es sin cargo (con fotos/medidas), pero la visita técnica en domicilio es sin cargo en radio cercano a Wilde y tiene viático según distancia en zonas más alejadas (100% descontable si se realiza el trabajo).',
   ],
 };
 
@@ -266,7 +266,7 @@ export function getArgentinaSeason(month1to12) {
         'Remodelaciones integrales sin perder ni un día de verano',
         'Cuidado de invierno para no arrancar de cero en primavera',
       ],
-      seasonalCta: 'Pedí tu presupuesto sin cargo ahora y asegurá lugar para estrenar en verano.',
+      seasonalCta: 'Pedí tu presupuesto orientativo por WhatsApp ahora y asegurá lugar para estrenar en verano.',
       trendQueries: ['construir pileta en invierno', 'presupuesto pileta hormigon', 'piletas de fibra vs hormigon'],
     };
   }
