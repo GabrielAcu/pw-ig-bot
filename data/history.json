@@ -81,6 +81,23 @@
       "igMediaId": "18162201016525072",
       "permalink": "https://www.instagram.com/reel/DhOgJe_Piqa/",
       "publishedAt": "2026-12-21T22:01:39.624Z"
+    },
+    {
+      "date": "2026-12-22",
+      "campaignCode": "PW-261222-AUT-PERD",
+      "pillar": "AUTORIDAD",
+      "format": "REEL",
+      "serviceId": "filtraciones",
+      "headline": "¿Cargás agua todas las semanas y sigue bajando?",
+      "ctaKeyword": "PERDIDA",
+      "assetsUsed": [
+        "reel-despues-interior-pintura-azul.mp4"
+      ],
+      "sourceEngine": "gemini-ai",
+      "igMediaId": "18393774328239722",
+      "permalink": "https://www.instagram.com/reel/DhRE8QWBP6H/",
+      "tiktokPublishId": null,
+      "publishedAt": "2026-12-22T22:01:39.910Z"
     }
   ],
   "stories": [
