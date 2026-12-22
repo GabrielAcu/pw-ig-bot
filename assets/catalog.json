@@ -5,7 +5,13 @@
       "type": "photo",
       "title": "Antes: pileta abandonada con agua verde y hojas",
       "location": "Zona Sur",
-      "tags": ["limpieza", "mantenimiento", "verano", "remodelacion", "pintura"],
+      "tags": [
+        "limpieza",
+        "mantenimiento",
+        "verano",
+        "remodelacion",
+        "pintura"
+      ],
       "description": "Estado inicial real antes de nuestra puesta a punto de verano: agua completamente verde, suciedad acumulada en el fondo y borde percudido."
     },
     {
@@ -13,7 +19,12 @@
       "type": "photo",
       "title": "Antes: detalle de agua turbia y algas en pared",
       "location": "Zona Sur",
-      "tags": ["limpieza", "mantenimiento", "verano", "filtro"],
+      "tags": [
+        "limpieza",
+        "mantenimiento",
+        "verano",
+        "filtro"
+      ],
       "description": "Primer plano de agua verde y algas adheridas antes de la limpieza profunda y balance químico."
     },
     {
@@ -21,7 +32,12 @@
       "type": "photo",
       "title": "Antes: vereda atérmica percudida y pileta sin mantenimiento",
       "location": "Wilde",
-      "tags": ["limpieza", "mantenimiento", "remodelacion", "verano"],
+      "tags": [
+        "limpieza",
+        "mantenimiento",
+        "remodelacion",
+        "verano"
+      ],
       "description": "Piscina y borde atérmico ennegrecido antes del hidrolavado profundo y recuperación integral."
     },
     {
@@ -29,7 +45,12 @@
       "type": "photo",
       "title": "En proceso: vaciado e hidrolavado profundo del vaso",
       "location": "Zona Sur",
-      "tags": ["limpieza", "mantenimiento", "pintura", "remodelacion"],
+      "tags": [
+        "limpieza",
+        "mantenimiento",
+        "pintura",
+        "remodelacion"
+      ],
       "description": "Trabajo real en obra: vaciado completo e hidrolavado a presión de paredes, escalera y fondo para preparar la superficie."
     },
     {
@@ -37,7 +58,12 @@
       "type": "photo",
       "title": "Limpieza profunda de vaso y recuperación de borde atérmico",
       "location": "Zona Sur",
-      "tags": ["limpieza", "mantenimiento", "pintura", "remodelacion"],
+      "tags": [
+        "limpieza",
+        "mantenimiento",
+        "pintura",
+        "remodelacion"
+      ],
       "description": "Avance real de la puesta a punto: vaso vaciado y limpiado a fondo, listo para pintura."
     },
     {
@@ -45,7 +71,13 @@
       "type": "photo",
       "title": "Revisión de filtro, uniones y cañerías de bombeo",
       "location": "Avellaneda",
-      "tags": ["sala_maquinas", "bomba", "filtro", "filtraciones", "reparacion"],
+      "tags": [
+        "sala_maquinas",
+        "bomba",
+        "filtro",
+        "filtraciones",
+        "reparacion"
+      ],
       "description": "Control técnico de conexiones, uniones dobles, filtro y cañería para asegurar buena aspiración y cero pérdidas."
     },
     {
@@ -53,7 +85,12 @@
       "type": "photo",
       "title": "Pintura profesional en proceso — paredes renovadas",
       "location": "Zona Sur",
-      "tags": ["pintura", "remodelacion", "verano", "limpieza"],
+      "tags": [
+        "pintura",
+        "remodelacion",
+        "verano",
+        "limpieza"
+      ],
       "description": "Aplicación de pintura específica para piscinas sobre superficie correctamente hidrolavada y preparada."
     },
     {
@@ -61,7 +98,13 @@
       "type": "photo",
       "title": "Vereda atérmica recuperada al blanco + pintura azul",
       "location": "Wilde",
-      "tags": ["pintura", "remodelacion", "limpieza", "verano", "terminada"],
+      "tags": [
+        "pintura",
+        "remodelacion",
+        "limpieza",
+        "verano",
+        "terminada"
+      ],
       "description": "Cambio impactante en la puesta a punto: losetas atérmicas recuperadas al blanco original y pintura azul prolija."
     },
     {
@@ -69,7 +112,11 @@
       "type": "photo",
       "title": "Avance de pintura de piscina antes de las fiestas",
       "location": "Quilmes",
-      "tags": ["pintura", "remodelacion", "verano"],
+      "tags": [
+        "pintura",
+        "remodelacion",
+        "verano"
+      ],
       "description": "Paredes terminadas con pintura de alta resistencia química y bordes impecables para estrenar este verano."
     },
     {
@@ -77,7 +124,12 @@
       "type": "photo",
       "title": "Borde atérmico recuperado y limpieza integral",
       "location": "Zona Sur",
-      "tags": ["limpieza", "remodelacion", "pintura", "verano"],
+      "tags": [
+        "limpieza",
+        "remodelacion",
+        "pintura",
+        "verano"
+      ],
       "description": "Resultado del hidrolavado profundo sobre solárium atérmico y preparación completa del vaso."
     },
     {
@@ -85,7 +137,14 @@
       "type": "photo",
       "title": "Después: piscina recién pintada y vereda atérmica blanca",
       "location": "Zona Sur",
-      "tags": ["pintura", "remodelacion", "limpieza", "verano", "terminada", "antes_despues"],
+      "tags": [
+        "pintura",
+        "remodelacion",
+        "limpieza",
+        "verano",
+        "terminada",
+        "antes_despues"
+      ],
       "description": "Resultado final real de nuestra puesta a punto: vaso pintado a nuevo en azul vibrante, luces, escalera y borde atérmico recuperado al blanco."
     },
     {
@@ -93,7 +152,14 @@
       "type": "photo",
       "title": "Después: transformación completa lista para llenar y estrenar",
       "location": "Zona Sur",
-      "tags": ["pintura", "remodelacion", "limpieza", "verano", "terminada", "antes_despues"],
+      "tags": [
+        "pintura",
+        "remodelacion",
+        "limpieza",
+        "verano",
+        "terminada",
+        "antes_despues"
+      ],
       "description": "Así quedó la misma pileta que recibimos verde y abandonada: pintura completa a nuevo y solárium impecable."
     },
     {
@@ -101,7 +167,14 @@
       "type": "photo",
       "title": "Puesta a punto terminada — pintura azul y borde impecable",
       "location": "Zona Sur",
-      "tags": ["pintura", "remodelacion", "limpieza", "verano", "terminada", "antes_despues"],
+      "tags": [
+        "pintura",
+        "remodelacion",
+        "limpieza",
+        "verano",
+        "terminada",
+        "antes_despues"
+      ],
       "description": "Vista vertical real de la obra terminada: limpieza profunda, reparación y pintura lista para disfrutar el verano."
     },
     {
@@ -109,7 +182,15 @@
       "type": "video",
       "title": "ANTES Y DESPUÉS real: de pileta verde abandonada a pintada a nuevo",
       "location": "Zona Sur",
-      "tags": ["limpieza", "mantenimiento", "pintura", "remodelacion", "verano", "terminada", "antes_despues"],
+      "tags": [
+        "limpieza",
+        "mantenimiento",
+        "pintura",
+        "remodelacion",
+        "verano",
+        "terminada",
+        "antes_despues"
+      ],
       "description": "Transformación real paso a paso de la misma piscina: agua verde, hidrolavado profundo del vaso y resultado final pintada a nuevo con borde atérmico blanco."
     },
     {
@@ -117,7 +198,13 @@
       "type": "video",
       "title": "Video real: recorrido de pileta recién pintada y vereda recuperada",
       "location": "Zona Sur",
-      "tags": ["pintura", "remodelacion", "limpieza", "verano", "terminada"],
+      "tags": [
+        "pintura",
+        "remodelacion",
+        "limpieza",
+        "verano",
+        "terminada"
+      ],
       "description": "Recorrido completo de la piscina terminada con pintura celeste vibrante, escalera renovada y vereda atérmica blanca."
     },
     {
@@ -125,7 +212,13 @@
       "type": "video",
       "title": "Video real: terminación interior de pintura para piscinas",
       "location": "Zona Sur",
-      "tags": ["pintura", "remodelacion", "verano", "terminada", "detalle"],
+      "tags": [
+        "pintura",
+        "remodelacion",
+        "verano",
+        "terminada",
+        "detalle"
+      ],
       "description": "Plano interior del vaso recién pintado con acabado parejo, luces, skimmer y escalera impecables."
     },
     {
@@ -133,7 +226,13 @@
       "type": "video",
       "title": "Video real: piletas renovadas y pintadas listas para el verano",
       "location": "Zona Sur",
-      "tags": ["pintura", "remodelacion", "limpieza", "verano", "terminada"],
+      "tags": [
+        "pintura",
+        "remodelacion",
+        "limpieza",
+        "verano",
+        "terminada"
+      ],
       "description": "Resultados reales de puestas a punto y pintura de piscinas terminadas esta temporada."
     },
     {
@@ -141,7 +240,13 @@
       "type": "video",
       "title": "Video real: hidrolavado a presión del fondo sucio",
       "location": "Zona Sur",
-      "tags": ["limpieza", "mantenimiento", "pintura", "remodelacion", "verano"],
+      "tags": [
+        "limpieza",
+        "mantenimiento",
+        "pintura",
+        "remodelacion",
+        "verano"
+      ],
       "description": "Video real en obra limpiando a presión el barro y algas del fondo para dejar la pileta lista para pintar y llenar."
     },
     {
@@ -149,7 +254,12 @@
       "type": "video",
       "title": "Video real: así recibimos una pileta verde antes de recuperarla",
       "location": "Zona Sur",
-      "tags": ["limpieza", "mantenimiento", "verano", "filtraciones"],
+      "tags": [
+        "limpieza",
+        "mantenimiento",
+        "verano",
+        "filtraciones"
+      ],
       "description": "Estado real de una pileta abandonada antes de nuestra puesta a punto express para el verano."
     },
     {
@@ -157,7 +267,14 @@
       "type": "photo",
       "title": "Piscina terminada con escalera romana y LEDs",
       "location": "Wilde",
-      "tags": ["hormigon", "pintura", "escalera", "terminada", "remodelacion", "iluminacion"],
+      "tags": [
+        "hormigon",
+        "pintura",
+        "escalera",
+        "terminada",
+        "remodelacion",
+        "iluminacion"
+      ],
       "description": "Obra real terminada: escalera romana de todo el ancho, skimmer nuevo, bordes atérmicos y luces LED."
     },
     {
@@ -165,7 +282,13 @@
       "type": "photo",
       "title": "Iluminación nocturna LED subacuática",
       "location": "Quilmes",
-      "tags": ["nocturna", "iluminacion", "remodelacion", "limpieza", "verano"],
+      "tags": [
+        "nocturna",
+        "iluminacion",
+        "remodelacion",
+        "limpieza",
+        "verano"
+      ],
       "description": "Piscina iluminada de noche con circuito 12V seguro, agua cristalina y bordes renovados."
     },
     {
@@ -173,7 +296,13 @@
       "type": "photo",
       "title": "Prueba hidráulica y control sin pérdidas",
       "location": "Wilde",
-      "tags": ["prueba_hidraulica", "hormigon", "filtraciones", "reparacion", "obra"],
+      "tags": [
+        "prueba_hidraulica",
+        "hormigon",
+        "filtraciones",
+        "reparacion",
+        "obra"
+      ],
       "description": "Verificación de estanqueidad previa a pintura, skimmer empotrado y losetas atérmicas."
     },
     {
@@ -181,7 +310,13 @@
       "type": "photo",
       "title": "Llenado y prueba activa de retornos",
       "location": "Lanús",
-      "tags": ["prueba_hidraulica", "hormigon", "filtraciones", "obra", "bomba"],
+      "tags": [
+        "prueba_hidraulica",
+        "hormigon",
+        "filtraciones",
+        "obra",
+        "bomba"
+      ],
       "description": "Control de circulación hidráulica con retornos orientables y borde perimetral nivelado."
     },
     {
@@ -189,8 +324,275 @@
       "type": "photo",
       "title": "Terminación de pared, retornos y atérmico",
       "location": "Berazategui",
-      "tags": ["detalle", "pintura", "remodelacion", "filtraciones", "terminada"],
+      "tags": [
+        "detalle",
+        "pintura",
+        "remodelacion",
+        "filtraciones",
+        "terminada"
+      ],
       "description": "Detalle de pintura impermeable azul, boquillas de retorno y vereda atérmica antideslizante."
+    },
+    {
+      "file": "obra01-01-proceso-ladrillo.jpg",
+      "type": "photo",
+      "title": "Construcción de piscina desde cero — mampostería",
+      "location": "Buenos Aires",
+      "tags": [
+        "hormigon",
+        "obra",
+        "remodelacion"
+      ],
+      "description": "Levantamiento estructural real de piscina elevada con paredes reforzadas y cañerías previstas."
+    },
+    {
+      "file": "obra01-02-revoque-skimmer.jpg",
+      "type": "photo",
+      "title": "Revoque impermeable, escalera y colocación de skimmer",
+      "location": "Buenos Aires",
+      "tags": [
+        "hormigon",
+        "obra",
+        "filtraciones"
+      ],
+      "description": "Etapa de revoque hidrófugo, formación de escalera y empotrado de skimmer en obra real."
+    },
+    {
+      "file": "obra01-03-terminada-venecitas-borde.jpg",
+      "type": "photo",
+      "title": "Terminación con guarda de venecitas y borde atérmico blanco",
+      "location": "Buenos Aires",
+      "tags": [
+        "terminada",
+        "pintura",
+        "remodelacion",
+        "verano",
+        "detalle"
+      ],
+      "description": "Detalle de piscina terminada con guarda de venecitas, pintura turquesa y solárium atérmico."
+    },
+    {
+      "file": "obra01-04-terminada-agua-cristalina.jpg",
+      "type": "photo",
+      "title": "Piscina terminada y llena — agua cristalina con escalera y venecitas",
+      "location": "Buenos Aires",
+      "tags": [
+        "terminada",
+        "verano",
+        "escalera",
+        "remodelacion",
+        "limpieza"
+      ],
+      "description": "Resultado final real de piscina construida desde cero: agua cristalina, venecitas y escalera integrada."
+    },
+    {
+      "file": "obra02-01-hierro-vigas-fondo.jpg",
+      "type": "photo",
+      "title": "Armadura de hierro y vigas estructurales en el fondo",
+      "location": "Buenos Aires",
+      "tags": [
+        "hormigon",
+        "obra",
+        "filtraciones"
+      ],
+      "description": "Estructura real con vigas de hormigón armado en fondo para garantizar cero fisuras ni pérdidas."
+    },
+    {
+      "file": "obra02-02-nivelacion-laser.jpg",
+      "type": "photo",
+      "title": "Nivelación láser milimétrica dentro del vaso",
+      "location": "Buenos Aires",
+      "tags": [
+        "hormigon",
+        "obra",
+        "detalle"
+      ],
+      "description": "Control de niveles con láser antes de terminación para que el espejo de agua quede perfecto."
+    },
+    {
+      "file": "obra02-03-solarium-humedo-escalera.jpg",
+      "type": "photo",
+      "title": "Solárium húmedo, banco y escalera de hormigón",
+      "location": "Buenos Aires",
+      "tags": [
+        "hormigon",
+        "obra",
+        "escalera"
+      ],
+      "description": "Diseño a medida con playa húmeda, banco sumergido y escalera cómoda en hormigón."
+    },
+    {
+      "file": "obra02-04-vaso-borde-atermico.jpg",
+      "type": "photo",
+      "title": "Vaso terminado con solárium y borde atérmico blanco",
+      "location": "Buenos Aires",
+      "tags": [
+        "hormigon",
+        "terminada",
+        "remodelacion",
+        "obra"
+      ],
+      "description": "Piscina de hormigón lista para pintura y llenado con vereda atérmica prolija."
+    },
+    {
+      "file": "obra03-01-estructura-obra.jpg",
+      "type": "photo",
+      "title": "Obra real en ejecución — estructura y encadenado perimetral",
+      "location": "Buenos Aires",
+      "tags": [
+        "hormigon",
+        "obra"
+      ],
+      "description": "Proceso real de construcción de piscina familiar en patio con encadenado superior."
+    },
+    {
+      "file": "obra03-02-colocacion-losetas.jpg",
+      "type": "photo",
+      "title": "Colocación de losetas atérmicas antideslizantes",
+      "location": "Buenos Aires",
+      "tags": [
+        "remodelacion",
+        "obra",
+        "detalle",
+        "verano"
+      ],
+      "description": "Instalación nivelada de bordes atérmicos que no queman al sol."
+    },
+    {
+      "file": "obra03-03-terminada-solarium-turquesa.jpg",
+      "type": "photo",
+      "title": "Piscina terminada con pintura turquesa y solárium completo",
+      "location": "Buenos Aires",
+      "tags": [
+        "terminada",
+        "pintura",
+        "verano",
+        "remodelacion"
+      ],
+      "description": "Transformación terminada: solárium atérmico amplio y vaso pintado listo para disfrutar."
+    },
+    {
+      "file": "obra03-04-terminada-llena-turquesa.jpg",
+      "type": "photo",
+      "title": "Piscina llena y funcionando — lista para el verano",
+      "location": "Buenos Aires",
+      "tags": [
+        "terminada",
+        "verano",
+        "limpieza",
+        "mantenimiento"
+      ],
+      "description": "Resultado final real con agua cristalina, skimmer y sistema de filtrado activo."
+    },
+    {
+      "file": "obra05-sala-maquinas-prolija.jpg",
+      "type": "photo",
+      "title": "Sala de máquinas prolija — bomba, filtro, llaves y tablero",
+      "location": "Buenos Aires",
+      "tags": [
+        "sala_maquinas",
+        "bomba",
+        "filtro",
+        "filtraciones",
+        "reparacion"
+      ],
+      "description": "Instalación técnica ordenada con uniones dobles, llaves esféricas independientes y tablero protegido."
+    },
+    {
+      "file": "obra05-sala-maquinas-tapa-metalica.jpg",
+      "type": "photo",
+      "title": "Casilla subterránea de filtrado con tapa rebatible",
+      "location": "Buenos Aires",
+      "tags": [
+        "sala_maquinas",
+        "bomba",
+        "filtro"
+      ],
+      "description": "Sala de máquinas enterrada y protegida para cuidar bomba, filtro y conexiones eléctricas."
+    },
+    {
+      "file": "obra07-nocturna-led-celeste-piedra.jpg",
+      "type": "photo",
+      "title": "Iluminación LED subacuática nocturna",
+      "location": "Buenos Aires",
+      "tags": [
+        "nocturna",
+        "iluminacion",
+        "terminada",
+        "verano"
+      ],
+      "description": "Piscina iluminada de noche con luces LED 12V seguras y agua cristalina."
+    },
+    {
+      "file": "obra07-nocturna-led-azul.jpg",
+      "type": "photo",
+      "title": "Piscina nocturna con LED azul intenso",
+      "location": "Buenos Aires",
+      "tags": [
+        "nocturna",
+        "iluminacion",
+        "terminada",
+        "verano"
+      ],
+      "description": "Así luce tu patio de noche con iluminación LED subacuática instalada por profesionales."
+    },
+    {
+      "file": "obra07-terminada-escalera-romana.jpg",
+      "type": "photo",
+      "title": "Piscina terminada con escalera de ancho completo",
+      "location": "Buenos Aires",
+      "tags": [
+        "terminada",
+        "escalera",
+        "verano",
+        "pintura",
+        "hormigon"
+      ],
+      "description": "Terminación impecable en azul vibrante, escalera cómoda y bordes atérmicos blancos."
+    },
+    {
+      "file": "obra07-terminada-moderna-parque.jpg",
+      "type": "photo",
+      "title": "Piscina moderna con vereda atérmica y parque",
+      "location": "Buenos Aires",
+      "tags": [
+        "terminada",
+        "verano",
+        "remodelacion",
+        "hormigon"
+      ],
+      "description": "Diseño limpio y moderno integrado al jardín para disfrutar toda la temporada."
+    },
+    {
+      "file": "reel-obra-elevada-antes-despues.mp4",
+      "type": "video",
+      "title": "ANTES Y DESPUÉS real: de ladrillos y cañerías a pileta llena y cristalina",
+      "location": "Buenos Aires",
+      "tags": [
+        "hormigon",
+        "obra",
+        "remodelacion",
+        "terminada",
+        "verano",
+        "antes_despues",
+        "limpieza"
+      ],
+      "description": "Proceso real en video de la misma piscina: mampostería, revoque, cañerías de retorno y resultado final llena con agua cristalina."
+    },
+    {
+      "file": "reel-construccion-hormigon-paso-a-paso.mp4",
+      "type": "video",
+      "title": "Paso a paso real: hierro, nivelación láser, losetas atérmicas y pileta llena",
+      "location": "Buenos Aires",
+      "tags": [
+        "hormigon",
+        "obra",
+        "filtraciones",
+        "terminada",
+        "verano",
+        "antes_despues"
+      ],
+      "description": "Cómo se construye una piscina duradera: vigas de fondo, nivelación con láser, bordes atérmicos y entrega lista para disfrutar."
     }
   ]
 }
