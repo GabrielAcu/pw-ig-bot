@@ -222,7 +222,9 @@ function buildLocalCreative({ pillar, service, format, assets, research, campaig
       durationSec: 3.0,
       badge: `${pillar.badge}`,
       headline: heroCopy.headline,
-      subheadline: `Atención ${zone} y Zona Sur`,
+      subheadline: zone === 'Zona Sur' || zone === 'Buenos Aires'
+        ? 'Atención en Buenos Aires y AMBA'
+        : `Atención en ${zone} y alrededores`,
     },
     {
       durationSec: 3.5,

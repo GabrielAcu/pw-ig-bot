@@ -8,6 +8,16 @@ import { renderReelOverlayPng } from './imageRenderer.js';
 
 const REEL_W = 1080;
 const REEL_H = 1920;
+const DEFAULT_AUDIO_PATH = path.resolve(process.cwd(), 'assets', 'audio', 'summer-groove.mp3');
+
+async function hasBackgroundMusic() {
+  try {
+    await fs.access(DEFAULT_AUDIO_PATH);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export async function resolveFfmpegPath() {
   try {
@@ -63,12 +73,16 @@ export async function renderReelVideo({ brief, outputDir, tempDir }) {
   }
 
   if (videoAsset) {
-    // MODO A: Video real del usuario + overlays secuenciales
+    // MODO A: Video real del usuario + overlays dinámicos estilo CapCut + música de fondo
     const localVideo = await resolveAssetToLocalFile(videoAsset, tempDir);
     const totalDuration = scenes.reduce((sum, s) => sum + Number(s.durationSec || 3.5), 0);
+    const useMusic = await hasBackgroundMusic();
 
     const inputs = ['-y', '-i', localVideo];
     overlays.forEach((ov) => inputs.push('-i', ov));
+    if (useMusic) {
+      inputs.push('-stream_loop', '-1', '-i', DEFAULT_AUDIO_PATH);
+    }
 
     let filter = `[0:v]scale=${REEL_W}:${REEL_H}:force_original_aspect_ratio=increase,crop=${REEL_W}:${REEL_H},eq=brightness=0.06:contrast=1.06:saturation=1.18,setsar=1,fps=30[base]`;
     let lastLabel = 'base';
@@ -82,16 +96,27 @@ export async function renderReelVideo({ brief, outputDir, tempDir }) {
       lastLabel = nextLabel;
     });
 
+    const audioArgs = [];
+    if (useMusic) {
+      const musicIdx = overlays.length + 1;
+      const fadeOutStart = Math.max(0.5, totalDuration - 1.2).toFixed(2);
+      filter += `;[${musicIdx}:a]volume=0.35,afade=t=in:st=0:d=0.6,afade=t=out:st=${fadeOutStart}:d=1.1[aud]`;
+      audioArgs.push('-map', '[aud]');
+    } else {
+      audioArgs.push('-map', '0:a?');
+    }
+
     await runFfmpeg(ffmpegPath, [
       ...inputs,
       '-filter_complex', filter,
       '-map', `[${lastLabel}]`,
-      '-map', '0:a?',
+      ...audioArgs,
       '-t', totalDuration.toFixed(2),
       '-c:v', 'libx264',
       '-preset', 'veryfast',
       '-pix_fmt', 'yuv420p',
       '-c:a', 'aac',
+      '-b:a', '128k',
       '-movflags', '+faststart',
       outMp4,
     ]);
@@ -147,20 +172,25 @@ export async function renderReelVideo({ brief, outputDir, tempDir }) {
     .join('\n');
   await fs.writeFile(concatListPath, concatContent, 'utf8');
 
-  // Unimos segmentos y agregamos una pista de silencio AAC (Instagram Reels prefiere pista de audio válida)
+  // Unimos segmentos y agregamos música de fondo suave (o silencio AAC si no existe)
+  const useMusic = await hasBackgroundMusic();
+  const totalDur = scenes.reduce((sum, s) => sum + Number(s.durationSec || 3.5), 0);
+  const audioInputs = useMusic
+    ? ['-stream_loop', '-1', '-i', DEFAULT_AUDIO_PATH, '-af', `volume=0.35,afade=t=in:st=0:d=0.6,afade=t=out:st=${Math.max(0.5, totalDur - 1.2).toFixed(2)}:d=1.1`]
+    : ['-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100'];
+
   await runFfmpeg(ffmpegPath, [
     '-y',
     '-f', 'concat',
     '-safe', '0',
     '-i', concatListPath,
-    '-f', 'lavfi',
-    '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100',
+    ...audioInputs,
     '-shortest',
     '-c:v', 'libx264',
     '-preset', 'veryfast',
     '-pix_fmt', 'yuv420p',
     '-c:a', 'aac',
-    '-b:a', '96k',
+    '-b:a', '128k',
     '-movflags', '+faststart',
     outMp4,
   ]);

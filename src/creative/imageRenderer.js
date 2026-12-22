@@ -358,23 +358,86 @@ export async function renderStoryImage({ brief, outputDir, tempDir }) {
   return outPath;
 }
 
-// Genera un overlay PNG transparente 1080x1920 para superponer sobre Reels con FFmpeg
+// Genera un overlay PNG transparente 1080x1920 estilo CapCut para superponer sobre Reels/TikTok con FFmpeg
 export async function renderReelOverlayPng({ scene, accent, index, total, outPath }) {
-  const svg = buildCoverOverlaySvg({
-    badge: scene.badge || 'PISCINAS WILDE',
-    headline: scene.headline || '',
-    subheadline: scene.subheadline || '',
-    accent,
-    slideIndex: index,
-    totalSlides: total,
-    width: 1080,
-    height: 1920,
-  });
+  const W = 1080;
+  const H = 1920;
+  const totalScenes = Math.max(1, Number(total || 1));
+  const currentIdx = Math.max(0, Number(index || 0));
+
+  // Barra de progreso segmentada arriba (estilo CapCut / Reels)
+  const barMargin = 56;
+  const barGap = 14;
+  const barW = Math.floor((W - barMargin * 2 - barGap * (totalScenes - 1)) / totalScenes);
+  const progressBars = Array.from({ length: totalScenes }, (_, i) => {
+    const x = barMargin + i * (barW + barGap);
+    const fill = i <= currentIdx ? accent : '#ffffff';
+    const opacity = i <= currentIdx ? '0.96' : '0.28';
+    return `<rect x="${x}" y="84" width="${barW}" height="10" rx="5" fill="${fill}" fill-opacity="${opacity}"/>`;
+  }).join('\n  ');
+
+  const headlineLines = wrapText(scene.headline || '', 22, 4);
+  const maxLineLen = headlineLines.reduce((m, l) => Math.max(m, l.length), 0);
+  const headlineSize = maxLineLen > 24 || headlineLines.length >= 4 ? 50 : headlineLines.length === 3 ? 56 : 62;
+  const headlineLH = Math.round(headlineSize * 1.2);
+  const subLines = wrapText(scene.subheadline || '', 30, 2);
+  const badgeText = (scene.badge || 'PISCINAS WILDE').toUpperCase();
+  const badgeW = Math.min(720, Math.max(280, badgeText.length * 19 + 72));
+  const badgeX = Math.round((W - badgeW) / 2);
+
+  // Zona segura central-inferior (arriba de los botones de IG/TikTok, sin tapar el centro de la pileta)
+  const badgeY = headlineLines.length >= 4 ? 1080 : 1130;
+  const headlineY = badgeY + 120;
+  const subY = headlineY + headlineLines.length * headlineLH + 26;
+  const subBoxH = subLines.length ? subLines.length * 46 + 34 : 0;
+
+  // Texto principal estilo CapCut: blanco bold con contorno oscuro grueso + sombra suave
+  const headlineSvg = headlineLines
+    .map((line, i) => {
+      const y = headlineY + i * headlineLH;
+      return `
+  <text x="${W / 2}" y="${y + 4}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="${headlineSize}" font-weight="900" fill="#020617" fill-opacity="0.72" text-anchor="middle">${escapeXml(line)}</text>
+  <text x="${W / 2}" y="${y}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="${headlineSize}" font-weight="900" fill="#ffffff" stroke="#061527" stroke-width="10" paint-order="stroke" stroke-linejoin="round" text-anchor="middle">${escapeXml(line)}</text>`;
+    })
+    .join('');
+
+  const subSvg = subLines.length
+    ? `
+  <rect x="96" y="${subY - 40}" width="${W - 192}" height="${subBoxH}" rx="26" fill="#061527" fill-opacity="0.76" stroke="${accent}" stroke-opacity="0.55" stroke-width="2"/>
+  ${subLines
+    .map(
+      (line, idx) =>
+        `<text x="${W / 2}" y="${subY + 8 + idx * 46}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#f1f5f9" text-anchor="middle">${escapeXml(line)}</text>`
+    )
+    .join('\n  ')}`
+    : '';
+
+  const svg = `
+<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+  <!-- Barra de progreso segmentada -->
+  ${progressBars}
+
+  <!-- Marca discreta arriba a la izquierda (sin tapar la pileta) -->
+  <rect x="56" y="122" width="330" height="62" rx="31" fill="#061527" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <rect x="68" y="132" width="42" height="42" rx="12" fill="${accent}"/>
+  <text x="89" y="161" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="22" font-weight="900" fill="#061527" text-anchor="middle">PW</text>
+  <text x="124" y="161" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="24" font-weight="800" fill="#ffffff" letter-spacing="1.5">PISCINAS WILDE</text>
+
+  <!-- Pill estilo CapCut -->
+  <rect x="${badgeX}" y="${badgeY}" width="${badgeW}" height="56" rx="28" fill="${accent}"/>
+  <text x="${W / 2}" y="${badgeY + 37}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="25" font-weight="900" fill="#061527" letter-spacing="1.6" text-anchor="middle">${escapeXml(badgeText)}</text>
+
+  <!-- Título dinámico con contorno grueso -->
+  ${headlineSvg}
+
+  <!-- Subtítulo en cápsula translúcida -->
+  ${subSvg}
+</svg>`.trim();
 
   await sharp({
     create: {
-      width: 1080,
-      height: 1920,
+      width: W,
+      height: H,
       channels: 4,
       background: { r: 0, g: 0, b: 0, alpha: 0 },
     },
