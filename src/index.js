@@ -12,6 +12,7 @@ import { renderReelVideo, resolveFfmpegPath } from './creative/videoRenderer.js'
 import { isCloudinaryConfigured } from './instagram/cloudinary.js';
 import { isMetaConfigured, publishStoryToInstagram, publishToInstagram } from './instagram/publisher.js';
 import { refreshInsights } from './instagram/insights.js';
+import { isTikTokConfigured, uploadReelToTikTokDrafts } from './tiktok/publisher.js';
 
 function getArg(name, fallback = null) {
   const prefix = `--${name}=`;
@@ -175,6 +176,20 @@ async function runDaily({ publishMode }) {
   const pub = await publishToInstagram({ brief, files: generatedFiles });
   console.log(`      PUBLICADO! ig_media_id=${pub.igMediaId}${pub.permalink ? ` · ${pub.permalink}` : ''}`);
 
+  let tiktokPublishId = null;
+  if (brief.format === 'REEL' && generatedFiles[0] && isTikTokConfigured()) {
+    try {
+      console.log('      Enviando Reel a Borradores de TikTok (@piscinas.wilde)...');
+      const tt = await uploadReelToTikTokDrafts(generatedFiles[0]);
+      if (!tt.skipped) {
+        tiktokPublishId = tt.publishId;
+        console.log(`      TIKTOK BORRADOR LISTO! publish_id=${tt.publishId} (revisá la notificación en tu app de TikTok)`);
+      }
+    } catch (ttErr) {
+      console.warn(`      [aviso] No se pudo enviar a TikTok Borradores (IG quedó OK): ${ttErr.message}`);
+    }
+  }
+
   history.posts ||= [];
   history.posts.push({
     date: brief.date,
@@ -188,6 +203,7 @@ async function runDaily({ publishMode }) {
     sourceEngine: brief.sourceEngine,
     igMediaId: pub.igMediaId,
     permalink: pub.permalink,
+    tiktokPublishId,
     publishedAt: pub.publishedAt,
   });
   await writeJson(PATHS.history, history);

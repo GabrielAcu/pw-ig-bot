@@ -46,7 +46,7 @@ jobs:
       - name: Ejecutar robot de marketing
         env:
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
-          ALLOW_DUPLICATE_DAY: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+          ALLOW_DUPLICATE_DAY: 'false'
           TIMEZONE: America/Argentina/Buenos_Aires
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
@@ -59,6 +59,9 @@ jobs:
           CLOUDINARY_UPLOAD_FOLDER: pw-ig-bot
           CLOUDINARY_SOURCE_ENABLED: ${{ secrets.CLOUDINARY_SOURCE_ENABLED || 'false' }}
           CLOUDINARY_SOURCE_FOLDER: ${{ secrets.CLOUDINARY_SOURCE_FOLDER || 'piscinas-wilde' }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           FORCE_FORMAT: ${{ github.event_name == 'workflow_dispatch' && inputs.format != 'AUTO' && inputs.format || '' }}
           FORCE_PILLAR: ${{ github.event_name == 'workflow_dispatch' && inputs.pillar != 'AUTO' && inputs.pillar || '' }}
         run: |
