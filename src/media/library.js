@@ -116,15 +116,87 @@ export async function loadMediaLibrary() {
   };
 }
 
-// Selecciona los mejores medios evitando repetir los usados recientemente
-export function selectMediaForBrief({ library, service, format, history, count = 1 }) {
+// Secuencias reales Antes → Proceso → Después para Carruseles de alta conversión
+const BEFORE_AFTER_SEQUENCES = [
+  {
+    id: 'puesta-punto-verde',
+    serviceId: 'mantenimiento',
+    files: [
+      'puesta-punto-01-antes-agua-verde.jpg',
+      'puesta-punto-04-proceso-hidrolavado.jpg',
+      'puesta-punto-09-avance-pintura-azul.jpg',
+      'puesta-punto-12-terminada-completa.jpg',
+    ],
+  },
+  {
+    id: 'puesta-punto-pintura',
+    serviceId: 'pintura',
+    files: [
+      'puesta-punto-03-antes-vereda-sucia.jpg',
+      'puesta-punto-05-proceso-limpieza-vaso.jpg',
+      'puesta-punto-07-pintura-paredes.jpg',
+      'puesta-punto-11-terminada-pintura-azul.jpg',
+    ],
+  },
+  {
+    id: 'obra-elevada-completa',
+    serviceId: 'remodelacion',
+    files: [
+      'obra01-01-proceso-ladrillo.jpg',
+      'obra01-02-revoque-skimmer.jpg',
+      'obra01-03-terminada-venecitas-borde.jpg',
+      'obra01-04-terminada-agua-cristalina.jpg',
+    ],
+  },
+  {
+    id: 'obra-solarium-turquesa',
+    serviceId: 'remodelacion',
+    files: [
+      'obra03-01-estructura-obra.jpg',
+      'obra03-02-colocacion-losetas.jpg',
+      'obra03-03-terminada-solarium-turquesa.jpg',
+      'obra03-04-terminada-llena-turquesa.jpg',
+    ],
+  },
+];
+
+// Selecciona los mejores medios evitando repetir los usados recientemente (en posts E historias)
+export function selectMediaForBrief({ library, service, format, history, count = 1, isStory = false }) {
   const recentFiles = new Map();
   const posts = history?.posts || [];
-  // Índice más reciente = penalización mayor
+  const stories = history?.stories || [];
+
+  // Penalizamos archivos usados recientemente en posts
   posts.slice(-14).forEach((p, idx) => {
     const used = Array.isArray(p.assetsUsed) ? p.assetsUsed : [];
-    for (const f of used) recentFiles.set(f, idx + 1);
+    for (const f of used) recentFiles.set(f, Math.max(recentFiles.get(f) || 0, idx + 1));
   });
+
+  // Penalizamos archivos usados recientemente en historias (con mayor peso si estamos generando otra historia)
+  stories.slice(-20).forEach((s, idx) => {
+    if (!s?.asset) return;
+    const weight = isStory ? (idx + 1) * 2.2 : (idx + 1) * 0.6;
+    recentFiles.set(s.asset, Math.max(recentFiles.get(s.asset) || 0, weight));
+  });
+
+  // Para CARRUSEL priorizamos secuencias reales Antes -> Proceso -> Después
+  if (format === 'CAROUSEL' && !isStory) {
+    const photoByFile = new Map(library.photos.map((p) => [p.file, p]));
+    const validSeqs = BEFORE_AFTER_SEQUENCES
+      .map((seq) => {
+        const resolved = seq.files.map((f) => photoByFile.get(f)).filter(Boolean);
+        if (resolved.length < 4) return null;
+        const recency = resolved.reduce((acc, a) => acc + (recentFiles.get(a.file) || 0), 0);
+        const serviceMatch = seq.serviceId === service?.id ? 6 : 0;
+        return { resolved, score: serviceMatch - recency * 2 + Math.random() * 0.8 };
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.score - a.score);
+
+    if (validSeqs.length) {
+      return validSeqs[0].resolved;
+    }
+  }
 
   // Si el formato es REEL y hay videos reales en assets/videos (o Cloudinary), priorizamos un video real
   const useRealVideo = format === 'REEL' && library.videos.length > 0;
@@ -134,7 +206,7 @@ export function selectMediaForBrief({ library, service, format, history, count =
   const targetTags = new Set(service?.tags || []);
 
   const scored = pool.map((asset) => {
-    const tagMatches = (asset.tags || []).reduce((acc, t) => acc + (targetTags.has(t) ? 3 : 0), 0);
+    const tagMatches = (asset.tags || []).reduce((acc, t) => acc + (targetTags.has(t) ? 4 : 0), 0);
     const recencyPenalty = recentFiles.get(asset.file) || 0;
     // Le damos un mínimo de frescura aleatoria controlada para variar
     const score = tagMatches - recencyPenalty * 2.5 + Math.random() * 0.8;

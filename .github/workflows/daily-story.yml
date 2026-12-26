@@ -33,7 +33,7 @@ jobs:
       - name: Generar y publicar Historia 9:16
         env:
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
-          ALLOW_DUPLICATE_DAY: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+          ALLOW_DUPLICATE_DAY: 'false'
           TIMEZONE: America/Argentina/Buenos_Aires
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}

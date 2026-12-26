@@ -50,11 +50,23 @@ function chooseFormat({ pillarKey, library, insights, forcedFormat }) {
     return forcedFormat;
   }
 
-  // MODO CRECIMIENTO (por defecto activo mientras la cuenta esté creciendo):
-  // En cuentas chicas (<500 seguidores), Reels es el único formato que Instagram distribuye a NO seguidores.
-  if (process.env.GROWTH_MODE_REELS_ONLY !== 'false') {
+  // Solo forzamos 100% Reels si el usuario lo pide explícitamente con GROWTH_MODE_REELS_ONLY=true
+  if (process.env.GROWTH_MODE_REELS_ONLY === 'true') {
     return 'REEL';
   }
+
+  // Mezcla equilibrada de alta conversión:
+  // - Reels para alcance nuevo (DOLOR, PRUEBA_SOCIAL, URGENCIA_ESTACIONAL, DESEO)
+  // - Carruseles Antes/Después para guardados, confianza y DMs (AUTORIDAD, OBJECION, CIERRE)
+  const formatByPillar = {
+    DOLOR: 'REEL',
+    AUTORIDAD: 'CAROUSEL',
+    PRUEBA_SOCIAL: 'REEL',
+    OBJECION: 'CAROUSEL',
+    URGENCIA_ESTACIONAL: 'REEL',
+    DESEO: 'REEL',
+    CIERRE: 'CAROUSEL',
+  };
 
   // Si ya hay suficientes datos de insights y un formato domina claramente, lo favorecemos
   const formatScores = insights?.formatScores || {};
@@ -63,10 +75,34 @@ function chooseFormat({ pillarKey, library, insights, forcedFormat }) {
     return bestFormat[0];
   }
 
-  const base = PILLARS[pillarKey]?.defaultFormat || 'POST';
-  // Si no hay fotos suficientes para carrusel, degradamos prolijo a POST
-  if (base === 'CAROUSEL' && library.photos.length < 2) return 'POST';
+  const base = formatByPillar[pillarKey] || PILLARS[pillarKey]?.defaultFormat || 'REEL';
+  if (base === 'CAROUSEL' && library.photos.length < 4) return 'REEL';
   return base;
+}
+
+// Alinea el servicio real con lo que efectivamente muestra el video/foto elegido
+// para evitar incoherencias (ej. texto de "pérdida de agua" sobre video de pintura)
+function alignServiceToMedia(selectedService, primaryAsset) {
+  if (!primaryAsset) return selectedService;
+  const text = `${primaryAsset.file} ${primaryAsset.title || ''} ${(primaryAsset.tags || []).join(' ')}`.toLowerCase();
+
+  let matchedId = null;
+  if (text.includes('agua-verde') || text.includes('pileta-verde') || text.includes('hidrolavado')) {
+    matchedId = 'mantenimiento';
+  } else if (text.includes('pintura') || text.includes('puesta-a-punto')) {
+    matchedId = 'pintura';
+  } else if (text.includes('sala-maquinas') || text.includes('filtro') || text.includes('bomba')) {
+    matchedId = 'sala_maquinas';
+  } else if (text.includes('prueba-hidraulica') || text.includes('filtraciones') || text.includes('perdida')) {
+    matchedId = 'filtraciones';
+  } else if (text.includes('nocturna') || text.includes('led') || text.includes('luces')) {
+    matchedId = 'iluminacion';
+  } else if (text.includes('obra-elevada') || text.includes('remodelacion') || text.includes('venecitas')) {
+    matchedId = 'remodelacion';
+  }
+
+  if (!matchedId || matchedId === selectedService.id) return selectedService;
+  return SERVICES.find((s) => s.id === matchedId) || selectedService;
 }
 
 function buildCampaignCode(dateParts, pillarKey, service) {
@@ -82,54 +118,61 @@ function buildLocalCreative({ pillar, service, format, assets, research, campaig
   const pain = service.pains[dateParts.day % service.pains.length];
   const proofs = service.proof;
 
+  const urgencyPool = [
+    '¿Tu pileta en Zona Sur necesita puesta a punto?',
+    'Recuperamos tu pileta esta semana en Zona Sur y AMBA',
+    '¿Agua verde o pintura gastada? Mandanos foto hoy',
+    'Turnos esta semana para dejar tu pileta impecable',
+  ];
+
   const hookByPillar = {
     DOLOR: {
       headline: service.id === 'filtraciones'
-        ? '¿Tu pileta baja sola todos los días?'
+        ? '¿Tu pileta en Zona Sur baja de nivel sola?'
         : service.id === 'sala_maquinas'
-          ? '¿Le tirás cloro y sigue verde?'
+          ? '¿Le tirás cloro y el agua sigue verde?'
           : service.id === 'pintura'
-            ? '¿La pintaste y ya se descascara?'
-            : 'El error que hace gastar plata al pedo',
-      subheadline: 'Dejá de poner parches. Resolvé la causa real.',
+            ? '¿La pintaste y ya se está descascarando?'
+            : '¿Tu pileta está verde? Así la recuperamos',
+      subheadline: 'Zona Sur y AMBA · Mandanos foto por DM y te asesoramos hoy.',
     },
     AUTORIDAD: {
       headline: service.id === 'hormigon'
-        ? '3 cosas que definen una pileta de hormigón'
+        ? '3 claves en una obra de hormigón armado'
         : service.id === 'sala_maquinas'
           ? 'Así se arma una sala de máquinas prolija'
           : service.id === 'mantenimiento'
-            ? '3 motivos por los que tu agua se pone verde'
+            ? 'De agua verde a cristalina: paso a paso real'
             : service.id === 'pintura'
-              ? 'El secreto para que la pintura no se ampolle'
+              ? 'Cómo preparamos el vaso para que la pintura dure'
               : 'Por qué una prueba hidráulica te ahorra fortunas',
-      subheadline: 'Lo que no se ve es lo que te ahorra dolores de cabeza.',
+      subheadline: 'Trabajo real en Zona Sur y AMBA, sin parches.',
     },
     PRUEBA_SOCIAL: {
-      headline: `Obra real terminada en ${zone}`,
+      headline: `Antes y después real en ${zone}`,
       subheadline: primary?.title || service.name,
     },
     OBJECION: {
       headline: service.id === 'fibra' || service.id === 'hormigon'
         ? '¿Hormigón armado o fibra? La verdad corta'
-        : 'Por qué lo barato sale el doble en piletas',
-      subheadline: 'Elegí bien antes de empezar la obra.',
+        : 'Por qué un parche barato sale el doble en piletas',
+      subheadline: 'Mirá el proceso real antes de contratar.',
     },
     URGENCIA_ESTACIONAL: {
       headline: season.key === 'verano'
-        ? 'No pierdas otro finde por la pileta'
+        ? urgencyPool[(dateParts.day + dateParts.weekdayIndex) % urgencyPool.length]
         : season.key === 'invierno'
           ? 'El que construye hoy estrena primero'
           : 'La agenda de temporada se llena rápido',
-      subheadline: season.label,
+      subheadline: 'Presupuesto orientativo hoy por DM con foto de tu pileta.',
     },
     DESEO: {
-      headline: 'Tu patio puede ser el lugar favorito de la casa',
-      subheadline: `Así cambia un espacio en ${zone}.`,
+      headline: 'Así cambia tu patio cuando la pileta está impecable',
+      subheadline: `Obra real en ${zone} · Atendemos Zona Sur y AMBA.`,
     },
     CIERRE: {
-      headline: '¿Querés saber cuánto sale en tu patio?',
-      subheadline: 'Presupuesto orientativo sin cargo por WhatsApp.',
+      headline: '¿Querés presupuesto para tu pileta hoy?',
+      subheadline: 'Mandanos foto por mensaje privado (DM) y te respondemos hoy.',
     },
   };
 
@@ -144,18 +187,16 @@ function buildLocalCreative({ pillar, service, format, assets, research, campaig
       ? `Si ${pain}, el problema casi nunca se arregla con un parche rápido.`
       : pillar.key === 'PRUEBA_SOCIAL'
         ? `${primary?.description || service.promise}`
-        : service.promise,
+        : `${primary?.description || service.promise}`,
     '',
-    'En cada trabajo en ' + zone + ' y Zona Sur hacemos:',
+    `En cada trabajo en ${zone}, Zona Sur y AMBA hacemos:`,
     ...proofs.map((p) => `• ${p}`),
     '',
-    season.key === 'verano'
-      ? 'En pleno verano cada día cuenta: mejor diagnosticarlo bien una sola vez.'
-      : season.seasonalCta,
+    '¿Querés saber qué tiene tu pileta y cuánto sale resolverlo?',
+    `📩 Mandanos una foto o video corto por MENSAJE PRIVADO (DM) ahora mismo y hoy te pasamos diagnóstico + presupuesto orientativo sin cargo.`,
+    `📲 También podés tocar el link de WhatsApp en nuestra bio (${BRAND.whatsappDisplay}).`,
     '',
-    `Comentá "${keyword}" y te escribimos por privado, o mandanos directo por WhatsApp al ${BRAND.whatsappDisplay} con las medidas o una foto de tu patio.`,
-    '',
-    `Presupuesto orientativo sin cargo por WhatsApp · Visitas técnicas según distancia (100% descontable si se realiza el trabajo).`,
+    `Visitas técnicas según distancia (100% descontable si se realiza el trabajo).`,
     `Ref: ${campaignCode}`,
   ];
 
@@ -220,17 +261,15 @@ function buildLocalCreative({ pillar, service, format, assets, research, campaig
   const reelScenes = [
     {
       durationSec: 3.0,
-      badge: `${pillar.badge}`,
+      badge: `ZONA SUR Y AMBA · ${pillar.badge}`,
       headline: heroCopy.headline,
-      subheadline: zone === 'Zona Sur' || zone === 'Buenos Aires'
-        ? 'Atención en Buenos Aires y AMBA'
-        : `Atención en ${zone} y alrededores`,
+      subheadline: primary?.title || `Atención en ${zone} y AMBA`,
     },
     {
       durationSec: 3.5,
-      badge: 'LO QUE PASA',
+      badge: 'PROCESO REAL',
       headline: proofs[0],
-      subheadline: 'Criterio real de obra.',
+      subheadline: 'Trabajo prolijo y sin parches.',
     },
     {
       durationSec: 3.5,
@@ -240,9 +279,9 @@ function buildLocalCreative({ pillar, service, format, assets, research, campaig
     },
     {
       durationSec: 3.5,
-      badge: 'PEDÍ TU PRESUPUESTO',
-      headline: `Comentá "${keyword}"`,
-      subheadline: `O WhatsApp ${BRAND.whatsappDisplay}`,
+      badge: 'PRESUPUESTO HOY',
+      headline: 'Mandanos foto por DM',
+      subheadline: 'Presupuesto orientativo sin cargo · Zona Sur y AMBA',
     },
   ];
 
@@ -263,13 +302,19 @@ function buildLocalCreative({ pillar, service, format, assets, research, campaig
 
 // Motor potenciado con Gemini AI (si el usuario agregó GEMINI_API_KEY)
 async function buildAiCreative({ pillar, service, format, assets, research, history, campaignCode, dateParts }) {
-  const recentHooks = (history?.posts || []).slice(-8).map((p) => p.headline).filter(Boolean);
+  const recentHooks = [
+    ...(history?.posts || []).slice(-10).map((p) => p.headline),
+    ...(history?.stories || []).slice(-12).map((s) => s.headline),
+  ].filter(Boolean);
   const primary = assets[0];
+  const assetsSummary = assets
+    .map((a, idx) => `  ${idx + 1}. ${a.file} — "${a.title}" (${a.description})`)
+    .join('\n');
 
   const prompt = `
 Sos el Director de Marketing Directo y Copywriter Senior de **${BRAND.name}** (${BRAND.instagramHandle}), empresa de ${BRAND.baseLocation} que construye, remodela, repara y mantiene piscinas en ${BRAND.coverageAreas.join(', ')}.
 
-TU ÚNICO OBJETIVO: que esta publicación **GENERE CONSULTAS REALES Y VENTAS** (mensajes por DM / comentarios con palabra clave / WhatsApp ${BRAND.whatsappDisplay}), NO likes vacíos.
+TU ÚNICO OBJETIVO: que esta publicación **GENERE MENSAJES PRIVADOS (DM) Y CONSULTAS REALES DE DUEÑOS DE PILETA EN ZONA SUR Y AMBA**, NO likes vacíos.
 
 CONTEXTO DEL DÍA:
 - Fecha: ${dateParts.weekdayName} ${dateParts.isoDate}
@@ -282,27 +327,28 @@ ESTRATEGIA ASIGNADA:
 - Pilar del embudo: ${pillar.key} — ${pillar.label}
 - Framework obligatorio: ${pillar.framework}
 - Objetivo de conversión: ${pillar.goal}
-- Formato: ${format} (${format === 'CAROUSEL' ? '4 slides 4:5' : format === 'REEL' ? 'Reel vertical 9:16 de ~13s con 4 escenas' : 'Placa única 4:5'})
+- Formato: ${format} (${format === 'CAROUSEL' ? '4 slides 4:5 (Antes -> Proceso -> Avance -> Resultado)' : format === 'REEL' ? 'Reel vertical 9:16 de ~13s con 4 escenas' : 'Placa única 4:5'})
 - Servicio foco: ${service.name} (${service.promise})
 - Dolores reales: ${JSON.stringify(service.pains)}
 - Pruebas técnicas reales: ${JSON.stringify(service.proof)}
 - Palabra clave CTA: "${service.keyword}"
 - Código de campaña: ${campaignCode}
 
-FOTO/VIDEO REAL SELECCIONADO:
-- Título: ${primary?.title}
-- Ubicación: ${primary?.location || 'Wilde'}
-- Descripción real: ${primary?.description}
+MATERIAL VISUAL REAL SELECCIONADO (OBLIGATORIO HABLAR DE ESTO):
+${assetsSummary}
 
-NO REPETIR ESTOS GANCHOS RECIENTES:
-${JSON.stringify(recentHooks)}
+NO REPETIR NI PARECERSE A ESTOS GANCHOS RECIENTES:
+${JSON.stringify([...new Set(recentHooks)])}
 
 REGLAS ESTRICTAS:
 ${BRAND.truthRules.map((r) => `- ${r}`).join('\n')}
-- El gancho visual (headline) debe ser corto, brutal y frenar el scroll (máximo 9 palabras).
+- REGLA DE COHERENCIA VISUAL OBLIGATORIA: el título, las escenas y el caption DEBEN describir EXACTAMENTE lo que se ve en el video/fotos listados arriba. PROHIBIDO hablar de "pérdidas de agua" si el material muestra pintura o agua verde, y PROHIBIDO hablar de "agua verde" si el material muestra una pileta ya pintada.
+- FILTRO GEOGRÁFICO EN LOS PRIMEROS 2 SEGUNDOS: incluí "Zona Sur" o "Zona Sur / AMBA" en el badge o subtítulo de la primera escena/slide para atraer dueños de pileta locales y filtrar gente de otras provincias.
+- CTA SIN FRICCIÓN: priorizá que manden una foto de su pileta por MENSAJE PRIVADO (DM) para recibir diagnóstico + presupuesto orientativo hoy mismo (y mencioná el link de WhatsApp en la bio como opción). NO pidas solo comentar una palabra clave fría.
+- El gancho visual (headline) debe ser corto, concreto y frenar el scroll (máximo 9 palabras, ortografía impecable en español argentino).
 - Primera línea del caption: gancho potente antes del "...más".
-- Incluí palabras clave SEO naturales dentro del texto del caption (ej. "limpieza de piscinas en Wilde", "reparación de bombas en Avellaneda", "puesta a punto en Quilmes/Lanús/Berazategui").
-- Usá entre 10 y 12 hashtags bien segmentados: mitad barrios de Zona Sur (#PiscinasWilde #Wilde #Avellaneda #Quilmes #Lanus #Berazategui #ZonaSur) y mitad del problema/servicio puntual (sin llegar a 30 hashtags spam).
+- Incluí palabras clave SEO naturales dentro del texto del caption (ej. "puesta a punto de piscinas en Zona Sur", "pintura de piletas en Wilde, Quilmes y Avellaneda").
+- Usá entre 10 y 12 hashtags bien segmentados: mitad barrios de Zona Sur (#PiscinasWilde #Wilde #Avellaneda #Quilmes #Lanus #Berazategui #ZonaSur) y mitad del problema/servicio puntual.
 - Incluí al final del caption: "Ref: ${campaignCode}".
 
 Devolvé ÚNICAMENTE JSON válido con esta estructura exacta:
@@ -360,21 +406,23 @@ Devolvé ÚNICAMENTE JSON válido con esta estructura exacta:
   };
 }
 
-export async function createDailyBrief({ dateParts, library, history, insights, research, forcedFormat, forcedPillar, allowAi = true }) {
+export async function createDailyBrief({ dateParts, library, history, insights, research, forcedFormat, forcedPillar, allowAi = true, isStory = false }) {
   const pillarKey = forcedPillar && PILLARS[forcedPillar]
     ? forcedPillar
     : WEEKLY_FUNNEL[dateParts.weekdayIndex] || 'CIERRE';
   const pillar = PILLARS[pillarKey];
 
-  const service = pickService({ pillarKey, history, insights, season: research.season });
+  const initialService = pickService({ pillarKey, history, insights, season: research.season });
   const format = chooseFormat({ pillarKey, library, insights, forcedFormat });
   const neededAssets = format === 'CAROUSEL' ? 4 : format === 'REEL' ? 3 : 1;
-  const assets = selectMediaForBrief({ library, service, format, history, count: neededAssets });
+  const assets = selectMediaForBrief({ library, service: initialService, format, history, count: neededAssets, isStory });
 
   if (!assets.length) {
     throw new Error('No hay fotos ni videos disponibles en assets/photos o assets/videos (ni en Cloudinary).');
   }
 
+  // Alineamos el servicio al material visual real elegido para garantizar 100% coherencia video <-> guion
+  const service = alignServiceToMedia(initialService, assets[0]);
   const campaignCode = buildCampaignCode(dateParts, pillarKey, service);
 
   const creative = (allowAi

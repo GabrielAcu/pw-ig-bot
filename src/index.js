@@ -237,7 +237,10 @@ async function runStory({ publishMode }) {
   }
 
   const research = await researchNiche({ month: dateParts.month, insights });
-  // Para Historia elegimos siempre una foto real (POST) y un pilar de conversión directa
+  // Rotamos el pilar de las Historias según el día para no repetir siempre el mismo título
+  const storyPillars = ['CIERRE', 'DOLOR', 'PRUEBA_SOCIAL', 'URGENCIA_ESTACIONAL', 'DESEO', 'PRUEBA_SOCIAL', 'URGENCIA_ESTACIONAL'];
+  const storyPillar = storyPillars[dateParts.weekdayIndex % storyPillars.length];
+
   const brief = await createDailyBrief({
     dateParts,
     library,
@@ -245,12 +248,13 @@ async function runStory({ publishMode }) {
     insights,
     research,
     forcedFormat: 'POST',
-    forcedPillar: 'URGENCIA_ESTACIONAL',
+    forcedPillar: storyPillar,
     allowAi: true,
+    isStory: true,
   });
 
   brief.format = 'STORY';
-  brief.storyBadge = `TURNOS ESTA SEMANA · ${(brief.zone || 'ZONA SUR').toUpperCase()}`;
+  brief.storyBadge = `ZONA SUR Y AMBA · MANDANOS FOTO POR DM`;
 
   await ensureCleanDir(PATHS.outputLatest);
   const tempDir = path.join(PATHS.outputLatest, '_tmp');
