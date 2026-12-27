@@ -32,7 +32,7 @@
       "permalink": "https://www.instagram.com/reel/DhJWlW2BMwL/",
       "publishedAt": "2026-12-19T22:01:47.046Z",
       "metrics": {
-        "reach": 172,
+        "reach": 177,
         "saved": 0,
         "shares": 0,
         "comments": 0,
@@ -57,14 +57,14 @@
       "permalink": "https://www.instagram.com/reel/DhMQ41xBB0-/",
       "publishedAt": "2026-12-21T01:09:43.948Z",
       "metrics": {
-        "reach": 1228,
+        "reach": 1248,
         "saved": 1,
         "shares": 0,
         "comments": 0,
         "likes": 1,
         "total_interactions": 2
       },
-      "salesScore": 3.79
+      "salesScore": 3.78
     },
     {
       "date": "2026-12-21",
@@ -80,7 +80,16 @@
       "sourceEngine": "local-playbook",
       "igMediaId": "18162201016525072",
       "permalink": "https://www.instagram.com/reel/DhOgJe_Piqa/",
-      "publishedAt": "2026-12-21T22:01:39.624Z"
+      "publishedAt": "2026-12-21T22:01:39.624Z",
+      "metrics": {
+        "reach": 1746,
+        "saved": 0,
+        "shares": 0,
+        "comments": 0,
+        "likes": 9,
+        "total_interactions": 9
+      },
+      "salesScore": 4.76
     },
     {
       "date": "2026-12-22",
@@ -97,7 +106,16 @@
       "igMediaId": "18393774328239722",
       "permalink": "https://www.instagram.com/reel/DhRE8QWBP6H/",
       "tiktokPublishId": null,
-      "publishedAt": "2026-12-22T22:01:39.910Z"
+      "publishedAt": "2026-12-22T22:01:39.910Z",
+      "metrics": {
+        "reach": 111,
+        "saved": 0,
+        "shares": 0,
+        "comments": 0,
+        "likes": 1,
+        "total_interactions": 1
+      },
+      "salesScore": 0.95
     },
     {
       "date": "2026-12-24",
@@ -114,7 +132,16 @@
       "igMediaId": "18134625880968442",
       "permalink": "https://www.instagram.com/reel/DhWOi2lP5GZ/",
       "tiktokPublishId": null,
-      "publishedAt": "2026-12-24T22:01:48.102Z"
+      "publishedAt": "2026-12-24T22:01:48.102Z",
+      "metrics": {
+        "reach": 106,
+        "saved": 0,
+        "shares": 0,
+        "comments": 0,
+        "likes": 0,
+        "total_interactions": 0
+      },
+      "salesScore": 0
     },
     {
       "date": "2026-12-25",
@@ -131,7 +158,16 @@
       "igMediaId": "17934659649181947",
       "permalink": "https://www.instagram.com/reel/DhYzXJHhAXf/",
       "tiktokPublishId": null,
-      "publishedAt": "2026-12-25T22:01:54.572Z"
+      "publishedAt": "2026-12-25T22:01:54.572Z",
+      "metrics": {
+        "reach": 108,
+        "saved": 0,
+        "shares": 0,
+        "comments": 0,
+        "likes": 0,
+        "total_interactions": 0
+      },
+      "salesScore": 0
     },
     {
       "date": "2026-12-26",
@@ -148,7 +184,16 @@
       "igMediaId": "17948746113387957",
       "permalink": "https://www.instagram.com/reel/DhbYJOKCFVH/",
       "tiktokPublishId": null,
-      "publishedAt": "2026-12-26T22:01:48.377Z"
+      "publishedAt": "2026-12-26T22:01:48.377Z",
+      "metrics": {
+        "reach": 106,
+        "saved": 1,
+        "shares": 0,
+        "comments": 0,
+        "likes": 0,
+        "total_interactions": 1
+      },
+      "salesScore": 5.83
     }
   ],
   "stories": [
