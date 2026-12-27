@@ -194,6 +194,26 @@
         "total_interactions": 1
       },
       "salesScore": 5.83
+    },
+    {
+      "date": "2026-12-27",
+      "campaignCode": "PW-261227-CIE-REFO",
+      "pillar": "CIERRE",
+      "format": "CAROUSEL",
+      "serviceId": "remodelacion",
+      "headline": "Transformá tu pileta vieja antes de Año Nuevo",
+      "ctaKeyword": "REFORMA",
+      "assetsUsed": [
+        "puesta-punto-03-antes-vereda-sucia.jpg",
+        "puesta-punto-05-proceso-limpieza-vaso.jpg",
+        "puesta-punto-07-pintura-paredes.jpg",
+        "puesta-punto-11-terminada-pintura-azul.jpg"
+      ],
+      "sourceEngine": "gemini-ai",
+      "igMediaId": "18138039778762861",
+      "permalink": "https://www.instagram.com/p/Dhd86J_Na90/",
+      "tiktokPublishId": null,
+      "publishedAt": "2026-12-27T22:01:01.643Z"
     }
   ],
   "stories": [
