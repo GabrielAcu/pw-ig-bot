@@ -1,20 +1,21 @@
 {
-  "updatedAt": "2026-12-27T18:00:20.182Z",
-  "sampleSize": 7,
+  "updatedAt": "2026-12-28T22:20:50.360Z",
+  "sampleSize": 9,
   "pillarScores": {
     "DESEO": 2.92,
-    "CIERRE": 3.78,
-    "DOLOR": 4.76,
+    "CIERRE": 1.89,
+    "DOLOR": 2.38,
     "AUTORIDAD": 0.95,
     "OBJECION": 0,
     "URGENCIA_ESTACIONAL": 0
   },
   "formatScores": {
-    "REEL": 2.19
+    "REEL": 1.91,
+    "CAROUSEL": 0
   },
   "serviceScores": {
     "remodelacion": 0,
-    "filtraciones": 2.36,
+    "filtraciones": 1.58,
     "sala_maquinas": 4.76,
     "pintura": 2.92,
     "mantenimiento": 0
@@ -65,7 +66,7 @@
       "headline": "¿Cargás la pileta cada dos días y sigue bajando?",
       "permalink": "https://www.instagram.com/reel/DhMQ41xBB0-/",
       "metrics": {
-        "reach": 1248,
+        "reach": 1251,
         "saved": 1,
         "shares": 0,
         "comments": 0,
@@ -112,8 +113,8 @@
     }
   ],
   "learnings": [
-    "El pilar que más intención genera es DOLOR (score 4.76).",
-    "El formato con mejor respuesta comercial es REEL (score 2.19).",
+    "El pilar que más intención genera es DESEO (score 2.92).",
+    "El formato con mejor respuesta comercial es REEL (score 1.91).",
     "El servicio que más mueve consultas es sala_maquinas (score 4.76)."
   ]
 }
