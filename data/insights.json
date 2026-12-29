@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-28T22:20:50.360Z",
+  "updatedAt": "2026-12-29T19:54:01.863Z",
   "sampleSize": 9,
   "pillarScores": {
-    "DESEO": 2.92,
+    "DESEO": 2.9,
     "CIERRE": 1.89,
     "DOLOR": 2.38,
     "AUTORIDAD": 0.95,
@@ -17,7 +17,7 @@
     "remodelacion": 0,
     "filtraciones": 1.58,
     "sala_maquinas": 4.76,
-    "pintura": 2.92,
+    "pintura": 2.9,
     "mantenimiento": 0
   },
   "topPosts": [
@@ -30,14 +30,14 @@
       "headline": "Tu pileta lista para disfrutar hoy mismo.",
       "permalink": "https://www.instagram.com/reel/DhbYJOKCFVH/",
       "metrics": {
-        "reach": 106,
+        "reach": 107,
         "saved": 1,
         "shares": 0,
         "comments": 0,
         "likes": 0,
         "total_interactions": 1
       },
-      "salesScore": 5.83
+      "salesScore": 5.8
     },
     {
       "date": "2026-12-21",
@@ -113,7 +113,7 @@
     }
   ],
   "learnings": [
-    "El pilar que más intención genera es DESEO (score 2.92).",
+    "El pilar que más intención genera es DESEO (score 2.9).",
     "El formato con mejor respuesta comercial es REEL (score 1.91).",
     "El servicio que más mueve consultas es sala_maquinas (score 4.76)."
   ]

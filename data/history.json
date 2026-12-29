@@ -186,14 +186,14 @@
       "tiktokPublishId": null,
       "publishedAt": "2026-12-26T22:01:48.377Z",
       "metrics": {
-        "reach": 106,
+        "reach": 107,
         "saved": 1,
         "shares": 0,
         "comments": 0,
         "likes": 0,
         "total_interactions": 1
       },
-      "salesScore": 5.83
+      "salesScore": 5.8
     },
     {
       "date": "2026-12-27",
@@ -215,7 +215,7 @@
       "tiktokPublishId": null,
       "publishedAt": "2026-12-27T22:01:01.643Z",
       "metrics": {
-        "reach": 7,
+        "reach": 8,
         "saved": 0,
         "shares": 0,
         "comments": 0,
@@ -241,7 +241,7 @@
       "tiktokPublishId": null,
       "publishedAt": "2026-12-28T22:01:41.339Z",
       "metrics": {
-        "reach": 0,
+        "reach": 130,
         "saved": 0,
         "shares": 0,
         "comments": 0,
