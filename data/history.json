@@ -249,6 +249,23 @@
         "total_interactions": 0
       },
       "salesScore": 0
+    },
+    {
+      "date": "2026-12-29",
+      "campaignCode": "PW-261229-AUT-REFO",
+      "pillar": "AUTORIDAD",
+      "format": "REEL",
+      "serviceId": "remodelacion",
+      "headline": "Transformación real: de obra gris a pileta impecable",
+      "ctaKeyword": "REFORMA",
+      "assetsUsed": [
+        "reel-obra-elevada-antes-despues.mp4"
+      ],
+      "sourceEngine": "gemini-ai",
+      "igMediaId": "18027018149943089",
+      "permalink": "https://www.instagram.com/reel/DhjGh5-ulX0/",
+      "tiktokPublishId": null,
+      "publishedAt": "2026-12-29T22:01:51.314Z"
     }
   ],
   "stories": [
