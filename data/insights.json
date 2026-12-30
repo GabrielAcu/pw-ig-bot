@@ -1,23 +1,23 @@
 {
-  "updatedAt": "2026-12-29T19:54:01.863Z",
-  "sampleSize": 9,
+  "updatedAt": "2026-12-30T19:27:17.612Z",
+  "sampleSize": 10,
   "pillarScores": {
-    "DESEO": 2.9,
+    "DESEO": 2.87,
     "CIERRE": 1.89,
     "DOLOR": 2.38,
-    "AUTORIDAD": 0.95,
+    "AUTORIDAD": 0.47,
     "OBJECION": 0,
     "URGENCIA_ESTACIONAL": 0
   },
   "formatScores": {
-    "REEL": 1.91,
+    "REEL": 1.69,
     "CAROUSEL": 0
   },
   "serviceScores": {
     "remodelacion": 0,
-    "filtraciones": 1.58,
+    "filtraciones": 1.57,
     "sala_maquinas": 4.76,
-    "pintura": 2.9,
+    "pintura": 2.87,
     "mantenimiento": 0
   },
   "topPosts": [
@@ -30,14 +30,14 @@
       "headline": "Tu pileta lista para disfrutar hoy mismo.",
       "permalink": "https://www.instagram.com/reel/DhbYJOKCFVH/",
       "metrics": {
-        "reach": 107,
+        "reach": 110,
         "saved": 1,
         "shares": 0,
         "comments": 0,
         "likes": 0,
         "total_interactions": 1
       },
-      "salesScore": 5.8
+      "salesScore": 5.73
     },
     {
       "date": "2026-12-21",
@@ -48,7 +48,7 @@
       "headline": "¿Le tirás cloro y sigue verde?",
       "permalink": "https://www.instagram.com/reel/DhOgJe_Piqa/",
       "metrics": {
-        "reach": 1746,
+        "reach": 1750,
         "saved": 0,
         "shares": 0,
         "comments": 0,
@@ -66,7 +66,7 @@
       "headline": "¿Cargás la pileta cada dos días y sigue bajando?",
       "permalink": "https://www.instagram.com/reel/DhMQ41xBB0-/",
       "metrics": {
-        "reach": 1251,
+        "reach": 1253,
         "saved": 1,
         "shares": 0,
         "comments": 0,
@@ -84,14 +84,14 @@
       "headline": "¿Cargás agua todas las semanas y sigue bajando?",
       "permalink": "https://www.instagram.com/reel/DhRE8QWBP6H/",
       "metrics": {
-        "reach": 111,
+        "reach": 113,
         "saved": 0,
         "shares": 0,
         "comments": 0,
         "likes": 1,
         "total_interactions": 1
       },
-      "salesScore": 0.95
+      "salesScore": 0.94
     },
     {
       "date": "2026-12-19",
@@ -102,7 +102,7 @@
       "headline": "Tu pileta pierde agua y el verano ya empezó",
       "permalink": "https://www.instagram.com/reel/DhJWlW2BMwL/",
       "metrics": {
-        "reach": 177,
+        "reach": 179,
         "saved": 0,
         "shares": 0,
         "comments": 0,
@@ -113,8 +113,8 @@
     }
   ],
   "learnings": [
-    "El pilar que más intención genera es DESEO (score 2.9).",
-    "El formato con mejor respuesta comercial es REEL (score 1.91).",
+    "El pilar que más intención genera es DESEO (score 2.87).",
+    "El formato con mejor respuesta comercial es REEL (score 1.69).",
     "El servicio que más mueve consultas es sala_maquinas (score 4.76)."
   ]
 }

@@ -32,7 +32,7 @@
       "permalink": "https://www.instagram.com/reel/DhJWlW2BMwL/",
       "publishedAt": "2026-12-19T22:01:47.046Z",
       "metrics": {
-        "reach": 177,
+        "reach": 179,
         "saved": 0,
         "shares": 0,
         "comments": 0,
@@ -57,7 +57,7 @@
       "permalink": "https://www.instagram.com/reel/DhMQ41xBB0-/",
       "publishedAt": "2026-12-21T01:09:43.948Z",
       "metrics": {
-        "reach": 1251,
+        "reach": 1253,
         "saved": 1,
         "shares": 0,
         "comments": 0,
@@ -82,7 +82,7 @@
       "permalink": "https://www.instagram.com/reel/DhOgJe_Piqa/",
       "publishedAt": "2026-12-21T22:01:39.624Z",
       "metrics": {
-        "reach": 1746,
+        "reach": 1750,
         "saved": 0,
         "shares": 0,
         "comments": 0,
@@ -108,14 +108,14 @@
       "tiktokPublishId": null,
       "publishedAt": "2026-12-22T22:01:39.910Z",
       "metrics": {
-        "reach": 111,
+        "reach": 113,
         "saved": 0,
         "shares": 0,
         "comments": 0,
         "likes": 1,
         "total_interactions": 1
       },
-      "salesScore": 0.95
+      "salesScore": 0.94
     },
     {
       "date": "2026-12-24",
@@ -134,7 +134,7 @@
       "tiktokPublishId": null,
       "publishedAt": "2026-12-24T22:01:48.102Z",
       "metrics": {
-        "reach": 107,
+        "reach": 110,
         "saved": 0,
         "shares": 0,
         "comments": 0,
@@ -160,7 +160,7 @@
       "tiktokPublishId": null,
       "publishedAt": "2026-12-25T22:01:54.572Z",
       "metrics": {
-        "reach": 108,
+        "reach": 110,
         "saved": 0,
         "shares": 0,
         "comments": 0,
@@ -186,14 +186,14 @@
       "tiktokPublishId": null,
       "publishedAt": "2026-12-26T22:01:48.377Z",
       "metrics": {
-        "reach": 107,
+        "reach": 110,
         "saved": 1,
         "shares": 0,
         "comments": 0,
         "likes": 0,
         "total_interactions": 1
       },
-      "salesScore": 5.8
+      "salesScore": 5.73
     },
     {
       "date": "2026-12-27",
@@ -215,7 +215,7 @@
       "tiktokPublishId": null,
       "publishedAt": "2026-12-27T22:01:01.643Z",
       "metrics": {
-        "reach": 8,
+        "reach": 11,
         "saved": 0,
         "shares": 0,
         "comments": 0,
@@ -241,7 +241,7 @@
       "tiktokPublishId": null,
       "publishedAt": "2026-12-28T22:01:41.339Z",
       "metrics": {
-        "reach": 130,
+        "reach": 136,
         "saved": 0,
         "shares": 0,
         "comments": 0,
@@ -265,7 +265,16 @@
       "igMediaId": "18027018149943089",
       "permalink": "https://www.instagram.com/reel/DhjGh5-ulX0/",
       "tiktokPublishId": null,
-      "publishedAt": "2026-12-29T22:01:51.314Z"
+      "publishedAt": "2026-12-29T22:01:51.314Z",
+      "metrics": {
+        "reach": 108,
+        "saved": 0,
+        "shares": 0,
+        "comments": 0,
+        "likes": 0,
+        "total_interactions": 0
+      },
+      "salesScore": 0
     }
   ],
   "stories": [
