@@ -275,6 +275,23 @@
         "total_interactions": 0
       },
       "salesScore": 0
+    },
+    {
+      "date": "2026-12-30",
+      "campaignCode": "PW-261230-PRU-AGUA",
+      "pillar": "PRUEBA_SOCIAL",
+      "format": "REEL",
+      "serviceId": "mantenimiento",
+      "headline": "Mirá cómo recuperamos esta pileta verde en Zona Sur",
+      "ctaKeyword": "AGUA",
+      "assetsUsed": [
+        "reel-antes-pileta-verde.mp4"
+      ],
+      "sourceEngine": "gemini-ai",
+      "igMediaId": "18121755383275487",
+      "permalink": "https://www.instagram.com/reel/DhlrYRPtDn_/",
+      "tiktokPublishId": null,
+      "publishedAt": "2026-12-30T22:02:38.041Z"
     }
   ],
   "stories": [
