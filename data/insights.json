@@ -1,16 +1,17 @@
 {
-  "updatedAt": "2026-12-30T19:27:17.612Z",
-  "sampleSize": 10,
+  "updatedAt": "2026-12-31T19:47:35.617Z",
+  "sampleSize": 11,
   "pillarScores": {
     "DESEO": 2.87,
     "CIERRE": 1.89,
     "DOLOR": 2.38,
     "AUTORIDAD": 0.47,
     "OBJECION": 0,
-    "URGENCIA_ESTACIONAL": 0
+    "URGENCIA_ESTACIONAL": 0,
+    "PRUEBA_SOCIAL": 0.93
   },
   "formatScores": {
-    "REEL": 1.69,
+    "REEL": 1.61,
     "CAROUSEL": 0
   },
   "serviceScores": {
@@ -18,7 +19,7 @@
     "filtraciones": 1.57,
     "sala_maquinas": 4.76,
     "pintura": 2.87,
-    "mantenimiento": 0
+    "mantenimiento": 0.47
   },
   "topPosts": [
     {
@@ -94,27 +95,27 @@
       "salesScore": 0.94
     },
     {
-      "date": "2026-12-19",
-      "campaignCode": "PW-261219-DES-REFO",
-      "pillar": "DESEO",
+      "date": "2026-12-30",
+      "campaignCode": "PW-261230-PRU-AGUA",
+      "pillar": "PRUEBA_SOCIAL",
       "format": "REEL",
-      "serviceId": "remodelacion",
-      "headline": "Tu pileta pierde agua y el verano ya empezó",
-      "permalink": "https://www.instagram.com/reel/DhJWlW2BMwL/",
+      "serviceId": "mantenimiento",
+      "headline": "Mirá cómo recuperamos esta pileta verde en Zona Sur",
+      "permalink": "https://www.instagram.com/reel/DhlrYRPtDn_/",
       "metrics": {
-        "reach": 179,
+        "reach": 117,
         "saved": 0,
         "shares": 0,
         "comments": 0,
-        "likes": 0,
-        "total_interactions": 0
+        "likes": 1,
+        "total_interactions": 1
       },
-      "salesScore": 0
+      "salesScore": 0.93
     }
   ],
   "learnings": [
     "El pilar que más intención genera es DESEO (score 2.87).",
-    "El formato con mejor respuesta comercial es REEL (score 1.69).",
+    "El formato con mejor respuesta comercial es REEL (score 1.61).",
     "El servicio que más mueve consultas es sala_maquinas (score 4.76)."
   ]
 }

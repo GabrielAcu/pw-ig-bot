@@ -291,7 +291,16 @@
       "igMediaId": "18121755383275487",
       "permalink": "https://www.instagram.com/reel/DhlrYRPtDn_/",
       "tiktokPublishId": null,
-      "publishedAt": "2026-12-30T22:02:38.041Z"
+      "publishedAt": "2026-12-30T22:02:38.041Z",
+      "metrics": {
+        "reach": 117,
+        "saved": 0,
+        "shares": 0,
+        "comments": 0,
+        "likes": 1,
+        "total_interactions": 1
+      },
+      "salesScore": 0.93
     }
   ],
   "stories": [
