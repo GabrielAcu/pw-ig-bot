@@ -301,6 +301,26 @@
         "total_interactions": 1
       },
       "salesScore": 0.93
+    },
+    {
+      "date": "2026-12-31",
+      "campaignCode": "PW-261231-OBJ-AGUA",
+      "pillar": "OBJECION",
+      "format": "CAROUSEL",
+      "serviceId": "mantenimiento",
+      "headline": "¿Pensás que tu pileta verde no tiene arreglo?",
+      "ctaKeyword": "AGUA",
+      "assetsUsed": [
+        "puesta-punto-01-antes-agua-verde.jpg",
+        "puesta-punto-04-proceso-hidrolavado.jpg",
+        "puesta-punto-09-avance-pintura-azul.jpg",
+        "puesta-punto-12-terminada-completa.jpg"
+      ],
+      "sourceEngine": "gemini-ai",
+      "igMediaId": "17968341285287559",
+      "permalink": "https://www.instagram.com/p/DhoQHMMtSTE/",
+      "tiktokPublishId": null,
+      "publishedAt": "2026-12-31T22:01:14.592Z"
     }
   ],
   "stories": [
