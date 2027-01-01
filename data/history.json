@@ -330,6 +330,23 @@
         "total_interactions": 0
       },
       "salesScore": 0
+    },
+    {
+      "date": "2027-01-01",
+      "campaignCode": "PW-270101-URG-AGUA",
+      "pillar": "URGENCIA_ESTACIONAL",
+      "format": "REEL",
+      "serviceId": "mantenimiento",
+      "headline": "Limpieza y hidrolavado a presión para tu pileta",
+      "ctaKeyword": "AGUA",
+      "assetsUsed": [
+        "reel-hidrolavado-limpieza-fondo.mp4"
+      ],
+      "sourceEngine": "gemini-ai",
+      "igMediaId": "17919719787283711",
+      "permalink": "https://www.instagram.com/reel/Dhq04nDwkaq/",
+      "tiktokPublishId": null,
+      "publishedAt": "2027-01-01T22:01:28.751Z"
     }
   ],
   "stories": [
