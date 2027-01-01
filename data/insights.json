@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T19:47:35.617Z",
-  "sampleSize": 11,
+  "updatedAt": "2027-01-01T19:46:03.326Z",
+  "sampleSize": 12,
   "pillarScores": {
     "DESEO": 2.87,
     "CIERRE": 1.89,
@@ -8,7 +8,7 @@
     "AUTORIDAD": 0.47,
     "OBJECION": 0,
     "URGENCIA_ESTACIONAL": 0,
-    "PRUEBA_SOCIAL": 0.93
+    "PRUEBA_SOCIAL": 0.91
   },
   "formatScores": {
     "REEL": 1.61,
@@ -19,7 +19,7 @@
     "filtraciones": 1.57,
     "sala_maquinas": 4.76,
     "pintura": 2.87,
-    "mantenimiento": 0.47
+    "mantenimiento": 0.3
   },
   "topPosts": [
     {
@@ -85,7 +85,7 @@
       "headline": "¿Cargás agua todas las semanas y sigue bajando?",
       "permalink": "https://www.instagram.com/reel/DhRE8QWBP6H/",
       "metrics": {
-        "reach": 113,
+        "reach": 114,
         "saved": 0,
         "shares": 0,
         "comments": 0,
@@ -103,14 +103,14 @@
       "headline": "Mirá cómo recuperamos esta pileta verde en Zona Sur",
       "permalink": "https://www.instagram.com/reel/DhlrYRPtDn_/",
       "metrics": {
-        "reach": 117,
+        "reach": 121,
         "saved": 0,
         "shares": 0,
         "comments": 0,
         "likes": 1,
         "total_interactions": 1
       },
-      "salesScore": 0.93
+      "salesScore": 0.91
     }
   ],
   "learnings": [
